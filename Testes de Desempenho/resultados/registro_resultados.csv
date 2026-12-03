@@ -1,0 +1,43 @@
+cenario,execucao,data,tipo_teste,usuarios,ritmo_r,duracao_s,requisicoes,p50_ms,p95_ms,req_s,falhas_pct,decisao,justificativa
+Exemplo A - Semana do Cliente,r1,2026-12-03,carga,50,shape,120,2780,19,81,23.06,0.00,atende,todas as metas do plano atendidas
+Exemplo A - Semana do Cliente,r1,2026-12-03,estresse,250,shape,311,18842,22,63,60.68,0.00,nao atende,p95 GET /api/relatorio/vendas 14000 ms > 2000 ms
+Exemplo B - catalogo,r1,2026-12-03,carga20,20,2,88,3780,39,47,42.38,0.00,atende,todas as metas do plano atendidas
+Desafio A - matricula,r1,2026-12-03,carga,100,shape,48,1373,32,2900,28.81,0.00,nao atende,interrompido pelo critério do guia (p95 na janela de 10 s = 5200 ms (> 2000 ms) por 10 s seguidos); p95 geral 2900 ms > 800 ms; p95 GET /api/matriculas/[id]/comprovante 6100 ms > 1500 ms
+Desafio A - matricula,r1,2026-12-03,pico,200,shape,42,2042,36,2800,48.76,0.49,nao atende,interrompido pelo critério do guia (p95 na janela de 10 s = 4800 ms (> 2000 ms) por 10 s seguidos); p95 geral 2800 ms > 800 ms; p95 GET /api/matriculas/[id]/comprovante 10000 ms > 1500 ms
+Desafio A - matricula,r1,2026-12-03,estresse,150,shape,69,1848,29,1600,26.59,0.00,nao atende,interrompido pelo critério do guia (p95 na janela de 10 s = 5200 ms (> 2000 ms) por 10 s seguidos); p95 geral 1600 ms > 800 ms; p95 GET /api/matriculas/[id]/comprovante 7200 ms > 1500 ms
+Desafio A - matricula,r2,2026-12-03,carga,100,shape,43,1219,29,3400,27.70,0.00,nao atende,interrompido pelo critério do guia (p95 na janela de 10 s = 4700 ms (> 2000 ms) por 10 s seguidos); p95 geral 3400 ms > 800 ms; p95 GET /api/matriculas/[id]/comprovante 6200 ms > 1500 ms
+Desafio A - matricula,r2,2026-12-03,pico,200,shape,45,2332,35,1900,51.42,0.26,nao atende,interrompido pelo critério do guia (p95 na janela de 10 s = 6100 ms (> 2000 ms) por 10 s seguidos); p95 geral 1900 ms > 800 ms; p95 GET /api/matriculas/[id]/comprovante 9900 ms > 1500 ms
+Desafio A - matricula,r2,2026-12-03,estresse,150,shape,74,2053,33,1400,27.48,0.00,nao atende,interrompido pelo critério do guia (p95 na janela de 10 s = 4500 ms (> 2000 ms) por 10 s seguidos); p95 geral 1400 ms > 800 ms; p95 GET /api/matriculas/[id]/comprovante 6500 ms > 1500 ms
+Desafio A - matricula,r3,2026-12-03,carga,100,shape,59,1757,33,1800,29.43,0.00,nao atende,interrompido pelo critério do guia (p95 na janela de 10 s = 6300 ms (> 2000 ms) por 10 s seguidos); p95 geral 1800 ms > 800 ms; p95 GET /api/matriculas/[id]/comprovante 7800 ms > 1500 ms
+Desafio A - matricula,r3,2026-12-03,pico,200,shape,43,2293,35,1600,52.57,0.00,nao atende,interrompido pelo critério do guia (p95 na janela de 10 s = 4900 ms (> 2000 ms) por 10 s seguidos); p95 geral 1600 ms > 800 ms; p95 GET /api/matriculas/[id]/comprovante 8200 ms > 1500 ms
+Desafio A - matricula,r3,2026-12-03,estresse,100,shape,59,1516,30,1800,25.76,0.00,nao atende,interrompido pelo critério do guia (p95 na janela de 10 s = 2700 ms (> 2000 ms) por 10 s seguidos); p95 geral 1800 ms > 800 ms; p95 GET /api/matriculas/[id]/comprovante 4000 ms > 1500 ms
+Desafio B - minicursos,r1,2026-12-03,verif1,1,1,14,34,39,49,2.38,0.00,atende,todas as metas do plano atendidas
+Desafio B - minicursos,r1,2026-12-03,ref5,5,1,90,981,37,47,10.97,0.00,atende,todas as metas do plano atendidas
+Desafio B - minicursos,r1,2026-12-03,carga20,20,2,90,3822,39,46,42.68,0.00,atende,todas as metas do plano atendidas
+Desafio B - minicursos,r1,2026-12-03,estresse50,50,5,90,9305,50,83,103.46,0.01,atende,todas as metas do plano atendidas
+Desafio B - minicursos,r1,2026-12-03,estresse100,100,10,25,3762,130,170,152.68,24.80,nao atende,interrompido pelo critério do guia (falhas na janela de 10 s = 30.7% (> 20%) por 10 s seguidos); falhas 24.80 % (meta ≤ 1.0 %)
+Desafio B - minicursos,r1,2026-12-03,recuperacao20,20,2,90,3818,39,46,42.45,0.00,atende,todas as metas do plano atendidas
+Desafio B - minicursos,r2,2026-12-03,verif1,1,1,15,32,39,41,2.21,0.00,atende,todas as metas do plano atendidas
+Desafio B - minicursos,r2,2026-12-03,ref5,5,1,89,982,39,42,10.97,0.00,atende,todas as metas do plano atendidas
+Desafio B - minicursos,r2,2026-12-03,carga20,20,2,90,3846,39,47,42.79,0.00,atende,todas as metas do plano atendidas
+Desafio B - minicursos,r2,2026-12-03,estresse50,50,5,90,9359,47,81,104.11,0.03,atende,todas as metas do plano atendidas
+Desafio B - minicursos,r2,2026-12-03,estresse100,100,10,24,3568,130,150,151.08,24.72,nao atende,interrompido pelo critério do guia (falhas na janela de 10 s = 30.5% (> 20%) por 10 s seguidos); falhas 24.72 % (meta ≤ 1.0 %)
+Desafio B - minicursos,r2,2026-12-03,recuperacao20,20,2,90,3836,39,47,42.65,0.00,atende,todas as metas do plano atendidas
+Desafio B - minicursos,r3,2026-12-03,verif1,1,1,15,33,35,44,2.35,0.00,atende,todas as metas do plano atendidas
+Desafio B - minicursos,r3,2026-12-03,ref5,5,1,90,995,35,38,11.12,0.00,atende,todas as metas do plano atendidas
+Desafio B - minicursos,r3,2026-12-03,carga20,20,2,89,3834,37,45,42.69,0.00,atende,todas as metas do plano atendidas
+Desafio B - minicursos,r3,2026-12-03,estresse50,50,5,89,9334,50,85,103.86,0.00,atende,todas as metas do plano atendidas
+Desafio B - minicursos,r3,2026-12-03,estresse100,100,10,22,3400,130,150,150.40,24.65,nao atende,interrompido pelo critério do guia (falhas na janela de 10 s = 30.7% (> 20%) por 10 s seguidos); falhas 24.65 % (meta ≤ 1.0 %)
+Desafio B - minicursos,r3,2026-12-03,recuperacao20,20,2,90,3823,40,48,42.52,0.00,atende,todas as metas do plano atendidas
+Projeto anterior - reserva de laboratorios,r1,2026-12-03,carga30,30,3,89,1267,11,45,14.16,1.26,nao atende,falhas 1.26 % (meta ≤ 0.5 %); 30 reserva(s) confirmada(s) e não gravada(s)
+Projeto anterior - reserva de laboratorios,r1,2026-12-03,estresse60,60,6,89,2509,13,71,27.94,2.43,nao atende,falhas 2.43 % (meta ≤ 0.5 %); 101 reserva(s) confirmada(s) e não gravada(s)
+Projeto anterior - reserva de laboratorios,r1,2026-12-03,estresse120,120,12,89,5033,32,180,55.99,6.68,nao atende,falhas 6.68 % (meta ≤ 0.5 %); 319 reserva(s) confirmada(s) e não gravada(s)
+Projeto anterior - reserva de laboratorios,r1,2026-12-03,recuperacao30,30,3,90,1275,22,120,14.15,2.98,nao atende,falhas 2.98 % (meta ≤ 0.5 %); 30 reserva(s) confirmada(s) e não gravada(s)
+Projeto anterior - reserva de laboratorios,r2,2026-12-03,carga30,30,3,89,1261,11,44,14.04,2.85,nao atende,falhas 2.85 % (meta ≤ 0.5 %); 28 reserva(s) confirmada(s) e não gravada(s)
+Projeto anterior - reserva de laboratorios,r2,2026-12-03,estresse60,60,6,89,2548,14,70,28.36,3.26,nao atende,falhas 3.26 % (meta ≤ 0.5 %); 104 reserva(s) confirmada(s) e não gravada(s)
+Projeto anterior - reserva de laboratorios,r2,2026-12-03,estresse120,120,12,89,5025,32,160,55.92,7.08,nao atende,falhas 7.08 % (meta ≤ 0.5 %); 278 reserva(s) confirmada(s) e não gravada(s)
+Projeto anterior - reserva de laboratorios,r2,2026-12-03,recuperacao30,30,3,89,1277,15,110,14.27,2.90,nao atende,falhas 2.90 % (meta ≤ 0.5 %); 20 reserva(s) confirmada(s) e não gravada(s)
+Projeto anterior - reserva de laboratorios,r3,2026-12-03,carga30,30,3,89,1271,12,46,14.20,2.28,nao atende,falhas 2.28 % (meta ≤ 0.5 %); 31 reserva(s) confirmada(s) e não gravada(s)
+Projeto anterior - reserva de laboratorios,r3,2026-12-03,estresse60,60,6,89,2533,15,70,28.29,2.80,nao atende,falhas 2.80 % (meta ≤ 0.5 %); 104 reserva(s) confirmada(s) e não gravada(s)
+Projeto anterior - reserva de laboratorios,r3,2026-12-03,estresse120,120,12,90,4980,38,200,55.35,7.41,nao atende,falhas 7.41 % (meta ≤ 0.5 %); 350 reserva(s) confirmada(s) e não gravada(s)
+Projeto anterior - reserva de laboratorios,r3,2026-12-03,recuperacao30,30,3,89,1277,14,110,14.27,3.13,nao atende,falhas 3.13 % (meta ≤ 0.5 %); 27 reserva(s) confirmada(s) e não gravada(s)
