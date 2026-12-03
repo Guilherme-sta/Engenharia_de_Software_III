@@ -1,0 +1,304 @@
+$ python -m locust -f pacote-A\desafio\locustfile_matricula.py --stop-timeout 15s --host http://127.0.0.1:5000 --headless --only-summary --csv resultados\pacote-A\desafio_carga_r3 --csv-full-history --html resultados\pacote-A\desafio_carga_r3.html
+[2026-12-03 17:22:19,898] DESKTOP-36JEUPM/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-03 17:22:19,900] DESKTOP-36JEUPM/INFO/locust.runners: Shape test starting.
+[2026-12-03 17:22:19,901] DESKTOP-36JEUPM/INFO/locust.runners: Shape worker starting
+[2026-12-03 17:22:19,901] DESKTOP-36JEUPM/INFO/locust.runners: Shape test updating to 100 users at 10.00 spawn rate
+[2026-12-03 17:22:19,901] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 100 users at a rate of 10.00 per second
+[2026-12-03 17:22:28,995] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"Aluno": 100} (100 total users)
+[2026-12-03 17:23:11,275] DESKTOP-36JEUPM/WARNING/criterio_parada: [CRITÉRIO DE PARADA] p95 na janela de 10 s = 6300 ms (> 2000 ms) por 10 s seguidos | usuários = 100 | t = 50 s
+[2026-12-03 17:23:11,596] DESKTOP-36JEUPM/INFO/locust.main: Shape test completed, shutting down
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda391b2e0: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA33FBD10>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda391b4c0: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0F4A5D0>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda391b600: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA33F9750>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda391b740: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA3380210>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda391ba60: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA3410390>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda391bba0: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0F311D0>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda391bc40: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA33B17D0>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda391bd80: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA33EECD0>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda391bec0: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA33D2110>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394c040: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0F31D50>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394c0e0: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0EFF910>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394c180: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA339F490>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394c220: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0EE12D0>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394c2c0: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA33D0E90>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394c360: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0ECEFD0>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394c540: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0EE3D50>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394c860: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0E7EB90>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394c9a0: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0EE2F10>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394ca40: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA33DC310>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394ce00: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0EE2110>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394d760: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA33B5850>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394d8a0: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA338D8D0>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394d940: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA33B4E50>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394d9e0: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA34169D0>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394de40: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA33DC8D0>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394dee0: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0F02F50>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394df80: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA3393250>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394e020: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0E680D0>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394e160: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA33B6FD0>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394e480: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0EC2D50>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394e5c0: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0F00F90>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394e840: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA33E0ED0>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394e8e0: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA33FB310>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394e980: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA33827D0>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394eac0: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0F29BD0>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394eb60: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0EF0990>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394ec00: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0F43050>>(force=False)> failed with Exception
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File ".venv\Lib\site-packages\locust\user\users.py", line 235, in stop
+    raise Exception(f"Tried to stop User in an unexpected state: {self._state}. This should never happen.")
+Exception: Tried to stop User in an unexpected state: stopping. This should never happen.
+2026-12-03T20:23:11Z <Greenlet at 0x1fda394ee80: <bound method User.stop of <locustfile_matricula.Aluno object at 0x000001FDA0F2A310>>(force=False)> failed with Exception
+
+[2026-12-03 17:23:19,736] DESKTOP-36JEUPM/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /api/disciplinas                                                            1438     0(0.00%) |     33      24     354     32 |   24.09        0.00
+GET      GET /api/matriculas/[id]/comprovante                                             201     0(0.00%) |   2903     257    8405   1300 |    3.37        0.00
+POST     POST /api/matriculas                                                             118     0(0.00%) |     65      57     160     62 |    1.98        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      1757     0(0.00%) |    363      24    8405     33 |   29.43        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /api/disciplinas                                                                   32     34     35     36     38     45     55     61    110    350    350   1438
+GET      GET /api/matriculas/[id]/comprovante                                                 1300   3800   6200   6400   6900   7800   8100   8300   8400   8400   8400    201
+POST     POST /api/matriculas                                                                   62     64     67     67     77     84     87     99    160    160    160    118
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             33     36     39     54    400   1800   6400   7100   8300   8400   8400   1757
+
+[INTEGRIDADE] vagas finais: {'ES3': 0, 'BD2': 0, 'PW2': 0, 'RED': 0, 'IHC': 0, 'EMP': 0, 'MOB': 0}
+[INTEGRIDADE] NENHUMA disciplina com vagas negativas
+[INTEGRIDADE] vagas consumidas = soma das matrículas 201: SIM
+[INTEGRIDADE] vagas finais: {'ES3': 0, 'BD2': 0, 'PW2': 0, 'RED': 0, 'IHC': 0, 'EMP': 0, 'MOB': 0}
+[INTEGRIDADE] NENHUMA disciplina com vagas negativas
+[INTEGRIDADE] vagas consumidas = soma das matrículas 201: SIM
+
+[RESPOSTAS] 201 = 96 | 409 = 22 | 422 = 0 | detalhes: {'201': 96, '409_vagas_esgotadas': 22, 'usuarios_com_aluno': 100, 'usuarios_virtuais': 100}
+[METAS] p95 geral = 1800 ms (meta 800) | p95 comprovante = 7800 ms (meta 1500) | erros técnicos = 0.00% (meta < 1%) -> NÃO ATENDIDAS
+
+[CRITÉRIO DE PARADA] teste INTERROMPIDO: p95 na janela de 10 s = 6300 ms (> 2000 ms) por 10 s seguidos (t = 50.4 s, usuários = 100)

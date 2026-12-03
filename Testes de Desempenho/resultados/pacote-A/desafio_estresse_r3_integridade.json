@@ -1,0 +1,52 @@
+{
+  "integridade": {
+    "vagas_finais": {
+      "ES3": 2,
+      "BD2": 0,
+      "PW2": 0,
+      "RED": 0,
+      "IHC": 0,
+      "EMP": 0,
+      "MOB": 0
+    },
+    "disciplinas_com_vagas_negativas": {},
+    "vagas_consumidas_no_servidor": {
+      "ES3": 38,
+      "BD2": 40,
+      "PW2": 35,
+      "RED": 30,
+      "IHC": 30,
+      "EMP": 50,
+      "MOB": 5
+    },
+    "vagas_consumidas_pelas_respostas_201": {
+      "EMP": 50,
+      "PW2": 35,
+      "BD2": 40,
+      "IHC": 30,
+      "MOB": 5,
+      "ES3": 38,
+      "RED": 30
+    },
+    "divergencias": {}
+  },
+  "tipo_teste": "estresse",
+  "respostas": {
+    "201": 93,
+    "409_vagas_esgotadas": 28,
+    "usuarios_com_aluno": 100,
+    "usuarios_virtuais": 100
+  },
+  "total_201": 93,
+  "total_409": 28,
+  "total_422": 0,
+  "metas": {
+    "p95_geral_ms": 1800,
+    "meta_p95_geral_ms": 800,
+    "p95_comprovante_ms": 4000,
+    "meta_p95_comprovante_ms": 1500,
+    "erro_tecnico": 0.0,
+    "meta_erro_tecnico": 0.01,
+    "atendeu": false
+  }
+}

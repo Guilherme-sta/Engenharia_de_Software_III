@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,GET /api/matriculas/[id]/comprovante,CatchResponseError('HTTP 0'),6,2026-12-03T20:20:41Z,2026-12-03T20:20:42Z
