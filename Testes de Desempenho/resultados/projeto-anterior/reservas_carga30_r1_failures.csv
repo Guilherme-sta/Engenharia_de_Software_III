@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,GET /reservas/[id],CatchResponseError('reserva confirmada com 201 não encontrada (perda de gravação)'),16,2026-12-03T20:49:44Z,2026-12-03T20:50:56Z

@@ -1,0 +1,31 @@
+$ python -m locust -f pacote-B\desafio\desafio_locust.py -u 50 -r 5 -t 90s --stop-timeout 5s --host http://127.0.0.1:8000 --headless --only-summary --csv resultados\pacote-B\desafio_estresse50_r2 --csv-full-history --html resultados\pacote-B\desafio_estresse50_r2.html
+[2026-12-03 17:37:49,944] DESKTOP-36JEUPM/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-03 17:37:49,946] DESKTOP-36JEUPM/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-03 17:37:49,947] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 50 users at a rate of 5.00 per second
+[2026-12-03 17:37:58,993] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"Visitante": 50} (50 total users)
+[2026-12-03 17:39:19,484] DESKTOP-36JEUPM/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-03 17:39:19,932] DESKTOP-36JEUPM/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /api/cursos                                                                 6626     2(0.03%) |     51      33     365     47 |   73.71        0.02
+GET      GET /api/cursos/1                                                               2733     1(0.04%) |     51      33     348     47 |   30.40        0.01
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      9359     3(0.03%) |     51      33     365     47 |  104.11        0.03
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /api/cursos                                                                        47     55     60     63     72     81     91     98    150    365    365   6626
+GET      GET /api/cursos/1                                                                      47     56     61     63     72     82     92     97    310    348    348   2733
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             47     56     61     63     72     81     92     98    150    365    365   9359
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+2                  GET GET /api/cursos: HTTP 503                                                                       
+1                  GET GET /api/cursos/1: HTTP 503                                                                     
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+
+[CRITÉRIO DE PARADA] não acionado (pior p95 de janela = 93 ms, pior % de falhas de janela = 0.18 %)

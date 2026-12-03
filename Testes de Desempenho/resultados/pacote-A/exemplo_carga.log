@@ -1,0 +1,35 @@
+$ python -m locust -f pacote-A\exemplo\locustfile.py,comum\criterio_parada.py --stop-timeout 10s --host http://127.0.0.1:5000 --headless --only-summary --csv resultados\pacote-A\exemplo_carga --csv-full-history --html resultados\pacote-A\exemplo_carga.html
+[2026-12-03 17:05:46,044] DESKTOP-36JEUPM/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-03 17:05:46,049] DESKTOP-36JEUPM/INFO/locust.runners: Shape test starting.
+[2026-12-03 17:05:46,049] DESKTOP-36JEUPM/INFO/locust.runners: Shape worker starting
+[2026-12-03 17:05:46,050] DESKTOP-36JEUPM/INFO/locust.runners: Shape test updating to 50 users at 10.00 spawn rate
+[2026-12-03 17:05:46,050] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 50 users at a rate of 10.00 per second
+[2026-12-03 17:05:50,090] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"ClienteApp": 45, "Gerente": 5} (50 total users)
+[2026-12-03 17:07:46,223] DESKTOP-36JEUPM/INFO/locust.runners: Shape test stopping
+[2026-12-03 17:07:46,613] DESKTOP-36JEUPM/INFO/locust.main: Shape test completed, shutting down
+[2026-12-03 17:07:47,394] DESKTOP-36JEUPM/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /api/cardapio                                                               1487     0(0.00%) |     19      12     376     18 |   12.33        0.00
+GET      GET /api/pedidos/[id]                                                            546     0(0.00%) |      8       2      34      7 |    4.53        0.00
+GET      GET /api/relatorio/vendas                                                        169     0(0.00%) |    129      55     448    120 |    1.40        0.00
+POST     POST /api/pedidos                                                                578     0(0.00%) |     39      33      66     38 |    4.79        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2780     0(0.00%) |     28       2     448     19 |   23.06        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /api/cardapio                                                                      18     19     20     21     25     29     33     41    370    376    376   1487
+GET      GET /api/pedidos/[id]                                                                   7      8      9     10     13     18     19     22     34     34     34    546
+GET      GET /api/relatorio/vendas                                                             120    140    160    160    170    230    270    400    448    448    448    169
+POST     POST /api/pedidos                                                                      38     40     40     41     47     49     51     55     66     66     66    578
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             19     23     36     38     42     81    150    170    380    448    448   2780
+
+
+[CRITÉRIO DE PARADA] não acionado (pior p95 de janela = 160 ms, pior % de falhas de janela = 0.0 %)
+
+[SLA] geral: p95 = 81 ms (limite 500) | erros = 0.00% (limite 1%)
+[SLA] GET /api/relatorio/vendas: p95 = 230 ms (limite 2000)
+[SLA] APROVADO

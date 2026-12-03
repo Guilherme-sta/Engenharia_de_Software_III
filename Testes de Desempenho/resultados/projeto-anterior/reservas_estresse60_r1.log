@@ -1,0 +1,36 @@
+$ python -m locust -f projeto-anterior\locustfile_reservas.py -u 60 -r 6 -t 90s --stop-timeout 10s --host http://127.0.0.1:8001 --headless --only-summary --csv resultados\projeto-anterior\reservas_estresse60_r1 --csv-full-history --html resultados\projeto-anterior\reservas_estresse60_r1.html
+[2026-12-03 17:51:18,316] DESKTOP-36JEUPM/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-03 17:51:18,318] DESKTOP-36JEUPM/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-03 17:51:18,474] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 60 users at a rate of 6.00 per second
+[2026-12-03 17:51:27,570] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"Solicitante": 60} (60 total users)
+[2026-12-03 17:52:47,838] DESKTOP-36JEUPM/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-03 17:52:48,255] DESKTOP-36JEUPM/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /laboratorios/                                                              1547     0(0.00%) |     12       3     325     10 |   17.23        0.00
+GET      GET /reservas/[id]                                                               211   43(20.38%) |     27       6      74     28 |    2.35        0.48
+POST     POST /reservas/                                                                  751    18(2.40%) |     52      12     388     47 |    8.36        0.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2509    61(2.43%) |     25       3     388     13 |   27.94        0.68
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /laboratorios/                                                                     10     11     12     13     20     29     36     48    300    325    325   1547
+GET      GET /reservas/[id]                                                                     28     30     33     34     37     43     58     68     74     74     74    211
+POST     POST /reservas/                                                                        47     55     60     65     78     89    110    130    388    388    388    751
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             13     28     36     42     56     71     86     95    388    388    388   2509
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+18                 POST POST /reservas/: HTTP 500: Internal Server Error                                               
+43                 GET GET /reservas/[id]: reserva confirmada com 201 não encontrada (perda de gravação)               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+[PREPARAÇÃO] laboratórios: ['a4c028e6-009e-4556-b60b-7c99238768e6', '81d3a2e8-fcce-4035-9806-ca53a839cea0', 'b34f7820-86b1-4f70-b684-ffe8878f68b3', '08bdb399-1cb0-4020-b16a-b52ce20bf599', 'ef744335-9e4e-4e9f-a8b9-097da96478b9'] | reservas já no arquivo: 0
+[INTEGRIDADE] 201 recebidos = 733 | reservas novas no arquivo = 632 | diferença (perdidas) = 101
+[RESPOSTAS] {'201': 733, 'post_http_500': 18, 'reserva_perdida_404': 43}
+
+[CRITÉRIO DE PARADA] não acionado (pior p95 de janela = 388 ms, pior % de falhas de janela = 4.35 %)

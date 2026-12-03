@@ -1,0 +1,63 @@
+$ python -m locust -f pacote-A\exemplo\locustfile.py,comum\criterio_parada.py --stop-timeout 10s --host http://127.0.0.1:5000 --headless --only-summary --csv resultados\pacote-A\exemplo_estresse --csv-full-history --html resultados\pacote-A\exemplo_estresse.html
+[2026-12-03 17:07:58,698] DESKTOP-36JEUPM/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-03 17:07:58,700] DESKTOP-36JEUPM/INFO/locust.runners: Shape test starting.
+[2026-12-03 17:07:58,701] DESKTOP-36JEUPM/INFO/locust.runners: Shape worker starting
+[2026-12-03 17:07:58,701] DESKTOP-36JEUPM/INFO/locust.runners: Shape test updating to 25 users at 25.00 spawn rate
+[2026-12-03 17:07:58,701] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 25 users at a rate of 25.00 per second
+[2026-12-03 17:07:58,702] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"ClienteApp": 22, "Gerente": 3} (25 total users)
+[2026-12-03 17:08:28,959] DESKTOP-36JEUPM/INFO/locust.runners: Shape test updating to 50 users at 25.00 spawn rate
+[2026-12-03 17:08:28,960] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 50 users at a rate of 25.00 per second
+[2026-12-03 17:08:28,965] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"ClienteApp": 45, "Gerente": 5} (50 total users)
+[2026-12-03 17:08:59,179] DESKTOP-36JEUPM/INFO/locust.runners: Shape test updating to 75 users at 25.00 spawn rate
+[2026-12-03 17:08:59,180] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 75 users at a rate of 25.00 per second
+[2026-12-03 17:08:59,187] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"ClienteApp": 67, "Gerente": 8} (75 total users)
+[2026-12-03 17:09:29,387] DESKTOP-36JEUPM/INFO/locust.runners: Shape test updating to 100 users at 25.00 spawn rate
+[2026-12-03 17:09:29,387] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 100 users at a rate of 25.00 per second
+[2026-12-03 17:09:29,392] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"ClienteApp": 90, "Gerente": 10} (100 total users)
+[2026-12-03 17:09:59,561] DESKTOP-36JEUPM/INFO/locust.runners: Shape test updating to 125 users at 25.00 spawn rate
+[2026-12-03 17:09:59,562] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 125 users at a rate of 25.00 per second
+[2026-12-03 17:09:59,566] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"ClienteApp": 112, "Gerente": 13} (125 total users)
+[2026-12-03 17:10:29,687] DESKTOP-36JEUPM/INFO/locust.runners: Shape test updating to 150 users at 25.00 spawn rate
+[2026-12-03 17:10:29,687] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 150 users at a rate of 25.00 per second
+[2026-12-03 17:10:29,690] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"ClienteApp": 135, "Gerente": 15} (150 total users)
+[2026-12-03 17:10:58,841] DESKTOP-36JEUPM/INFO/locust.runners: Shape test updating to 175 users at 25.00 spawn rate
+[2026-12-03 17:10:58,842] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 175 users at a rate of 25.00 per second
+[2026-12-03 17:10:58,849] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"ClienteApp": 157, "Gerente": 18} (175 total users)
+[2026-12-03 17:11:28,957] DESKTOP-36JEUPM/INFO/locust.runners: Shape test updating to 200 users at 25.00 spawn rate
+[2026-12-03 17:11:28,960] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 200 users at a rate of 25.00 per second
+[2026-12-03 17:11:28,965] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"ClienteApp": 180, "Gerente": 20} (200 total users)
+[2026-12-03 17:11:59,154] DESKTOP-36JEUPM/INFO/locust.runners: Shape test updating to 225 users at 25.00 spawn rate
+[2026-12-03 17:11:59,154] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 225 users at a rate of 25.00 per second
+[2026-12-03 17:11:59,158] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"ClienteApp": 202, "Gerente": 23} (225 total users)
+[2026-12-03 17:12:29,270] DESKTOP-36JEUPM/INFO/locust.runners: Shape test updating to 250 users at 25.00 spawn rate
+[2026-12-03 17:12:29,270] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 250 users at a rate of 25.00 per second
+[2026-12-03 17:12:29,277] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"ClienteApp": 225, "Gerente": 25} (250 total users)
+[2026-12-03 17:12:59,406] DESKTOP-36JEUPM/INFO/locust.runners: Shape test stopping
+[2026-12-03 17:13:09,659] DESKTOP-36JEUPM/INFO/locust.runners: Not all users finished their tasks & terminated in 10.0 seconds. Stopping them...
+[2026-12-03 17:13:09,664] DESKTOP-36JEUPM/INFO/locust.main: Shape test completed, shutting down
+[2026-12-03 17:13:09,735] DESKTOP-36JEUPM/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /api/cardapio                                                              10200     0(0.00%) |     23      12     307     21 |   32.85        0.00
+GET      GET /api/pedidos/[id]                                                           3925     0(0.00%) |     11       2     243     10 |   12.64        0.00
+GET      GET /api/relatorio/vendas                                                        633     0(0.00%) |   3241      57   18673    770 |    2.04        0.00
+POST     POST /api/pedidos                                                               4084     0(0.00%) |     44      33     316     42 |   13.15        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     18842     0(0.00%) |    134       2   18673     22 |   60.68        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /api/cardapio                                                                      21     23     25     26     32     39     56     70    200    280    307  10200
+GET      GET /api/pedidos/[id]                                                                  10     12     14     15     19     24     33     39    150    240    240   3925
+GET      GET /api/relatorio/vendas                                                             770   2400   4400   6600  11000  14000  17000  18000  18673  18673  18673    633
+POST     POST /api/pedidos                                                                      42     44     45     47     52     60     87    100    240    316    316   4084
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             22     28     38     40     46     63    400   3700  16000  18000  18673  18842
+
+
+[CRITÉRIO DE PARADA] não acionado (pior p95 de janela = 310 ms, pior % de falhas de janela = 0.0 %)
+
+[SLA] geral: p95 = 63 ms (limite 500) | erros = 0.00% (limite 1%)
+[SLA] GET /api/relatorio/vendas: p95 = 14000 ms (limite 2000)
+[SLA] REPROVADO

@@ -1,0 +1,35 @@
+$ python -m locust -f projeto-anterior\locustfile_reservas.py -u 30 -r 3 -t 90s --stop-timeout 10s --host http://127.0.0.1:8001 --headless --only-summary --csv resultados\projeto-anterior\reservas_carga30_r1 --csv-full-history --html resultados\projeto-anterior\reservas_carga30_r1.html
+[2026-12-03 17:49:33,900] DESKTOP-36JEUPM/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-03 17:49:33,902] DESKTOP-36JEUPM/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-03 17:49:34,082] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 30 users at a rate of 3.00 per second
+[2026-12-03 17:49:43,141] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"Solicitante": 30} (30 total users)
+[2026-12-03 17:51:03,431] DESKTOP-36JEUPM/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-03 17:51:03,871] DESKTOP-36JEUPM/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /laboratorios/                                                               763     0(0.00%) |      9       3      48      9 |    8.52        0.00
+GET      GET /reservas/[id]                                                               119   16(13.45%) |     23       8      34     26 |    1.33        0.18
+POST     POST /reservas/                                                                  385     0(0.00%) |     36      10      67     37 |    4.30        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      1267    16(1.26%) |     19       3      67     11 |   14.16        0.18
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /laboratorios/                                                                      9     10     10     11     13     16     20     29     48     48     48    763
+GET      GET /reservas/[id]                                                                     26     27     28     29     30     31     33     34     34     34     34    119
+POST     POST /reservas/                                                                        37     40     42     43     50     54     59     64     67     67     67    385
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             11     23     29     33     41     45     53     58     65     67     67   1267
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+16                 GET GET /reservas/[id]: reserva confirmada com 201 não encontrada (perda de gravação)               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+[PREPARAÇÃO] laboratórios: ['c4c90990-ee12-4bfb-bd61-75c4414d58a3', 'f432a0ad-b9ef-4241-b221-e28838d1d1a5', '5a52671a-fe47-4ec6-b954-e3e958e145e9', 'ac65de4e-2e34-4878-8671-3c42e40986f9', 'af87d477-63df-4f0b-a9f5-d71b9cf9962a'] | reservas já no arquivo: 0
+[INTEGRIDADE] 201 recebidos = 385 | reservas novas no arquivo = 355 | diferença (perdidas) = 30
+[RESPOSTAS] {'201': 385, 'reserva_perdida_404': 16}
+
+[CRITÉRIO DE PARADA] não acionado (pior p95 de janela = 58 ms, pior % de falhas de janela = 2.13 %)

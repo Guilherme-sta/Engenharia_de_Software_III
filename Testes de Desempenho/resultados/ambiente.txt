@@ -1,0 +1,43 @@
+AMBIENTE DE EXECUÇÃO - Trabalho 1 (Testes de desempenho)
+Coletado em 2026-12-03 com Get-CimInstance (Win32_Processor, Win32_ComputerSystem,
+Win32_OperatingSystem) e importlib.metadata, no ambiente virtual Testes de Desempenho\.venv.
+
+Máquina
+  Modelo ............ LENOVO 21E40019BO (notebook)
+  Processador ....... 12th Gen Intel(R) Core(TM) i7-1255U
+  Núcleos ........... 10 físicos (2 P + 8 E) / 12 lógicos; clock base informado 1700 MHz
+  Memória RAM ....... 15,7 GB (4,6 GB livres no momento da coleta)
+  Sistema ........... Microsoft Windows 11 Pro, versão 10.0.26200 (build 26200), 64 bits
+
+Software (ambiente virtual próprio: Testes de Desempenho\.venv)
+  Python ............ 3.11.9 (64 bits)
+  Locust ............ 2.48.0 (gevent 26.9.0)
+  Flask ............. 3.1.3 (Werkzeug 3.1.9)   -> sistema do Pacote A
+  FastAPI ........... 0.165.1 (Starlette 1.10.0, Pydantic 2.14.4) -> projeto anterior
+  Uvicorn ........... 0.55.0                    -> projeto anterior
+  Matplotlib ........ 3.11.2                    -> gráficos
+  Pacote B .......... só biblioteca padrão (http.server.ThreadingHTTPServer)
+
+Sistemas testados e persistência
+  Pacote A  Sabor Express + Matrícula  Flask, servidor de desenvolvimento (threaded=True),
+            http://localhost:5000. Persistência: memória (dicionários Python).
+            Zerado com POST /api/admin/reset antes de cada execução.
+  Pacote B  Biblioteca + Minicursos   http.server.ThreadingHTTPServer, http://127.0.0.1:8000.
+            Persistência: memória. Limite artificial de 4 consultas simultâneas
+            (semáforo) + 30 ms por consulta; acima disso responde 503.
+            POST /api/reset zera as inscrições (as consultas de cursos/livros são
+            somente leitura e não mudam de estado).
+  Projeto   Sistema de Reserva de Laboratórios  FastAPI + Uvicorn (1 processo, sem
+  anterior  --workers), http://127.0.0.1:8001. Persistência: arquivos JSON
+            (data/laboratorios.json e data/reservas.json), lidos e regravados
+            inteiros a cada operação, sem banco de dados e sem trava de arquivo.
+            Cada execução usa uma CÓPIA nova e vazia dos JSON numa pasta temporária
+            (subir_servidor.ps1); os JSON originais do repositório não são tocados.
+
+Condições das execuções
+  - Servidor e gerador de carga (Locust, 1 processo, sem workers) na MESMA máquina,
+    via loopback (localhost / 127.0.0.1). Nenhuma carga foi apontada para terceiros.
+  - Notebook na tomada. Havia outros programas do usuário abertos em segundo plano
+    (navegador Chrome, Epic Games Launcher), que não foram fechados; eles disputam
+    CPU com o servidor e com o Locust e são uma fonte de variação entre repetições.
+  - Uma execução por vez; o sistema roda em processo separado, em segundo plano.

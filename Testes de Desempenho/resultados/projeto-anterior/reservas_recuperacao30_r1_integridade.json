@@ -1,0 +1,13 @@
+{
+  "reservas_no_arquivo_inicio": 969,
+  "reservas_no_arquivo_fim": 1304,
+  "reservas_novas_no_arquivo": 335,
+  "reservas_confirmadas_201": 365,
+  "reservas_perdidas": 30,
+  "labs_reaproveitados": 5,
+  "respostas": {
+    "201": 365,
+    "post_http_500": 24,
+    "reserva_perdida_404": 11
+  }
+}
