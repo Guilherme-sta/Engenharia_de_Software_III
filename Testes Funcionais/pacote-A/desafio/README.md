@@ -36,7 +36,8 @@ desafio/
 ├── pages/
 │   └── matricula_pages.py Page Objects: LoginMatriculaPage, DisciplinasPage, ComprovantePage
 ├── test_matricula.py      os casos de teste (os asserts ficam aqui)
-└── casos_de_teste.csv     matriz de casos
+├── casos_de_teste.csv     matriz de casos
+└── mutacao/               ensaio com defeitos propositais (gerar_mutante.py + README)
 ```
 
 Boas práticas exigidas pelo guia e onde cada uma aparece:
@@ -45,7 +46,7 @@ Boas práticas exigidas pelo guia e onde cada uma aparece:
 |---|---|
 | Localizadores estáveis (`id` / `data-testid`) | Todos os localizadores em `pages/matricula_pages.py`. Nenhum XPath |
 | Espera explícita (`WebDriverWait`), sem `sleep` | Toda leitura e clique passa por `self.wait.until(...)` |
-| Espera por `staleness_of` após enviar formulário | `entrar()` e `confirmar()`: garante que a leitura seguinte é na página **nova** |
+| Espera pela troca de página após enviar formulário | `entrar()` e `confirmar()` usam a espera personalizada `pagina_trocou()`: garante que a leitura seguinte é na página **nova**. Ela faz o mesmo que `staleness_of`, mas foi criada porque, na execução preliminar, o ChromeDriver devolveu o erro genérico "Node with given id does not belong to the document" no meio da troca de página, e o `staleness_of` não o reconhecia |
 | Page Objects (uma classe por tela) | 3 classes, sem nenhum `assert` dentro delas |
 | Testes independentes | Fixture `sistema_zerado` (autouse) chama `POST /api/admin/reset` antes de cada teste |
 | Preparar pela API, agir e verificar pela tela | CT09/CT10 lotam MOB pela API; CT11 cria matrícula prévia pela API. A ação e a verificação principal são sempre na tela |
@@ -61,10 +62,12 @@ Boas práticas exigidas pelo guia e onde cada uma aparece:
 - **Ordem das validações:** um aluno já matriculado que tente uma disciplina lotada recebe
   "Aluno já possui matrícula" e não "Vagas esgotadas". O guia não define prioridade entre R5
   e R6, então registramos isso só como observação.
-- **Verificação da qualidade dos testes:** rodamos a suíte contra uma cópia do sistema com
-  dois defeitos propositais: limite de 6 disciplinas e vaga que não é descontada. 4 testes
-  falharam (CT07, CT09, CT10, CT12) e cada falha gerou um print em `evidencias/`. Isso mostra
-  que os testes detectam esses defeitos.
+- **Verificação da qualidade dos testes:** o ensaio com uma cópia do sistema com dois
+  defeitos propositais (limite aceitando 6 disciplinas e vaga que não é descontada) está
+  descrito em [`mutacao/README.md`](mutacao/README.md), com o script que gera essa cópia
+  sem alterar o sistema original. Resultado esperado: falham CT07, CT09, CT10 e CT12. O
+  relatório do ensaio fica em `resultados/pacote-A/desafio_mutacao.html`.
+  TODO: rodar o ensaio e versionar o relatório e os prints.
 
 ## Para a apresentação (cada integrante deve saber explicar sem ler)
 
@@ -74,5 +77,6 @@ Boas práticas exigidas pelo guia e onde cada uma aparece:
 - **Um localizador:** `[data-testid='disc-MOB'] .vagas`. Ele não depende da posição da linha
   na tabela, então continua funcionando se a ordem das disciplinas mudar.
 - **Por que a espera:** depois de clicar em "Confirmar", o navegador troca de página. Sem
-  `staleness_of`, o teste poderia ler a mensagem da página antiga ou dar
-  `StaleElementReferenceException`. O `sleep` fixo seria lento e ainda assim instável.
+  esperar essa troca (`pagina_trocou()`, uma versão de `staleness_of`), o teste poderia ler
+  a mensagem da página antiga ou dar `StaleElementReferenceException`. O `sleep` fixo seria
+  lento e ainda assim instável.

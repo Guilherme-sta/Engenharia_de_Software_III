@@ -13,6 +13,7 @@ def pagina(reset_inscricoes, driver, base_inscricoes):
 
 
 def test_ct01(pagina):
+    """CT01 - inscrição válida no curso 1 aparece na lista com mensagem de sucesso."""
     pagina.abrir()
     assert pagina.aguardar_lista(0) == []
     pagina.inscrever("Ana Lima", "ana01@example.com", 1)
@@ -21,6 +22,7 @@ def test_ct01(pagina):
 
 
 def test_ct02(pagina):
+    """CT02 - mesmo e-mail é aceito em cursos diferentes."""
     pagina.abrir()
     pagina.inscrever("Bruno Silva", "bruno@example.com", 1)
     assert pagina.aguardar_sucesso() == SUCESSO
@@ -35,6 +37,7 @@ def test_ct02(pagina):
 
 
 def test_ct03(pagina):
+    """CT03 - nome vazio é rejeitado e nada é gravado."""
     pagina.abrir()
     pagina.inscrever("", "clara@example.com", 1)
     assert pagina.aguardar_erro() == ERRO_NOME
@@ -42,6 +45,7 @@ def test_ct03(pagina):
 
 
 def test_ct04(pagina):
+    """CT04 - e-mail sem domínio com ponto é rejeitado e nada é gravado."""
     pagina.abrir()
     pagina.inscrever("Diego Lima", "diego@dominio", 1)
     assert pagina.aguardar_erro() == "E-mail inválido"
@@ -49,6 +53,7 @@ def test_ct04(pagina):
 
 
 def test_ct05(pagina):
+    """CT05 - curso não selecionado é rejeitado e nada é gravado."""
     pagina.abrir()
     pagina.inscrever("Elisa Souza", "elisa@example.com", "")
     assert pagina.aguardar_erro() == "Curso obrigatório"
@@ -56,6 +61,7 @@ def test_ct05(pagina):
 
 
 def test_ct06(pagina):
+    """CT06 - nome com 2 caracteres é rejeitado e nada é gravado."""
     pagina.abrir()
     pagina.inscrever("Al", "limite02@example.com", 1)
     assert pagina.aguardar_erro() == ERRO_NOME
@@ -63,6 +69,7 @@ def test_ct06(pagina):
 
 
 def test_ct07(pagina):
+    """CT07 - nome com 3 caracteres (limite mínimo) é aceito."""
     pagina.abrir()
     pagina.inscrever("Ana", "limite03@example.com", 1)
     assert pagina.aguardar_sucesso() == SUCESSO
@@ -70,6 +77,7 @@ def test_ct07(pagina):
 
 
 def test_ct08(pagina):
+    """CT08 - nome com 60 caracteres (limite máximo) é aceito."""
     nome = "A" * 60
     pagina.abrir()
     pagina.inscrever(nome, "limite60@example.com", 1)
@@ -78,6 +86,7 @@ def test_ct08(pagina):
 
 
 def test_ct09(pagina):
+    """CT09 - nome com 61 caracteres é rejeitado e nada é gravado."""
     pagina.abrir()
     pagina.inscrever("A" * 61, "limite61@example.com", 1)
     assert pagina.aguardar_erro() == ERRO_NOME
@@ -85,6 +94,7 @@ def test_ct09(pagina):
 
 
 def test_ct10(pagina):
+    """CT10 - e-mail repetido no mesmo curso, com espaços e maiúsculas, é rejeitado."""
     pagina.abrir()
     pagina.inscrever("Fabio Costa", "fabio@example.com", 1)
     assert pagina.aguardar_sucesso() == SUCESSO
@@ -97,6 +107,7 @@ def test_ct10(pagina):
 
 
 def test_ct11(pagina, lotar_curso):
+    """CT11 - terceira inscrição no curso lotado (2 vagas) é rejeitada."""
     lotar_curso([("Gina Lima", "gina1@example.com"), ("Gina Souza", "gina2@example.com")])
     pagina.abrir()
     esperado = [
@@ -111,6 +122,7 @@ def test_ct11(pagina, lotar_curso):
 
 
 def test_ct12(pagina, lotar_curso):
+    """CT12 - cancelar uma inscrição libera a vaga para uma nova inscrição."""
     lotar_curso([("Iris Lima", "iris1@example.com"), ("Iris Souza", "iris2@example.com")])
     pagina.abrir()
     remanescente = "Iris Souza / iris2@example.com / curso 1"
