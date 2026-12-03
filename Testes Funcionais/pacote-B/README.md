@@ -1,5 +1,19 @@
 # Laboratório de Testes de Software ES III
 
+## Testes da equipe
+
+Esta pasta é a cópia do kit do professor; o texto abaixo desta seção é o original do kit.
+Os testes funcionais escritos pela equipe estão em:
+
+- [`funcionais/test_inscricoes.py`](funcionais/test_inscricoes.py): Desafio B, 12 casos de inscrições em minicursos
+- [`funcionais/pages/inscricoes_page.py`](funcionais/pages/inscricoes_page.py): Page Object da tela de inscrições
+- [`funcionais/apoio_api.py`](funcionais/apoio_api.py): preparação de dados pela API
+- [`funcionais/casos_de_teste.csv`](funcionais/casos_de_teste.csv): matriz de casos
+- [`../resultados/pacote-B/registro_execucoes.md`](../resultados/pacote-B/registro_execucoes.md): registro das execuções
+
+Como rodar: ver o [README principal](../README.md#pacote-b).
+
+
 ## Preparação
 Python 3.11 ou superior. O aplicativo usa apenas a biblioteca padrão.
 Os testes podem ser escritos em Python ou Java, independentemente da linguagem do aplicativo.
