@@ -1,0 +1,4 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,GET /reservas/[id],CatchResponseError('reserva confirmada com 201 não encontrada (perda de gravação)'),11,2026-12-03T20:54:36Z,2026-12-03T20:56:00Z
+POST,POST /reservas/,CatchResponseError('HTTP 500: Internal Server Error'),24,2026-12-03T20:54:57Z,2026-12-03T20:56:00Z
+GET,GET /reservas/[id],CatchResponseError('HTTP 500'),3,2026-12-03T20:55:43Z,2026-12-03T20:56:01Z

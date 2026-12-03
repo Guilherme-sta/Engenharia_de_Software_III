@@ -1,0 +1,26 @@
+Causa dos HTTP 500 no projeto anterior (Sistema de Reserva de Laboratórios)
+Fonte: saída do Uvicorn (--log-level warning) das 12 execuções de 03/12/2026, um arquivo por servidor.
+
+Exceções por arquivo de log do servidor (ordem cronológica: carga, estresse 1, estresse 2 + recuperação, x3):
+  servidor_P_174931.log: 0 JSONDecodeError
+  servidor_P_175116.log: 18 JSONDecodeError
+  servidor_P_175300.log: 257 JSONDecodeError
+  servidor_P_175616.log: 1 JSONDecodeError
+  servidor_P_175800.log: 23 JSONDecodeError
+  servidor_P_175945.log: 248 JSONDecodeError
+  servidor_P_180300.log: 2 JSONDecodeError
+  servidor_P_180445.log: 18 JSONDecodeError
+  servidor_P_180629.log: 270 JSONDecodeError
+  TOTAL: 837 JSONDecodeError
+  Locust registrou 747 HTTP 500 em POST /reservas/ + 90 HTTP 500 em GET /reservas/[id] = 837.
+
+Trecho de um traceback (caminhos encurtados):
+  File ".../Sistema-Reserva-Laboratorio/app\routers\reserva_router.py", line 17, in solicitar_reserva
+  File ".../Sistema-Reserva-Laboratorio/app\services\reserva_service.py", line 42, in solicitar
+  File ".../Sistema-Reserva-Laboratorio/app\repositories\reserva_repo.py", line 32, in salvar
+  File ".../Sistema-Reserva-Laboratorio/app\repositories\reserva_repo.py", line 15, in _load
+  File ".../Lib/json\__init__.py", line 293, in load
+  File ".../Lib/json\__init__.py", line 346, in loads
+  File ".../Lib/json\decoder.py", line 337, in decode
+  File ".../Lib/json\decoder.py", line 355, in raw_decode
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

@@ -114,6 +114,9 @@ def rodar(parte, nome, pasta, args_locust, servidor, env_extra=None, tipo="", re
         log.flush()
         proc = subprocess.run([PY, *cmd[1:]], cwd=RAIZ, env=env, stdout=log, stderr=subprocess.STDOUT)
     fim = datetime.now()
+    # tracebacks do Locust trazem caminhos absolutos (com o nome do usuário): deixa relativos
+    arq_log = RAIZ / f"{prefixo}.log"
+    arq_log.write_text(arq_log.read_text(encoding="utf-8").replace(str(RAIZ) + os.sep, ""), encoding="utf-8")
     registro = {"parte": parte, "nome": nome, "tipo": tipo, "repeticao": rep,
                 "inicio": inicio.isoformat(timespec="seconds"), "fim": fim.isoformat(timespec="seconds"),
                 "duracao_s": round((fim - inicio).total_seconds(), 1), "codigo_saida": proc.returncode,
