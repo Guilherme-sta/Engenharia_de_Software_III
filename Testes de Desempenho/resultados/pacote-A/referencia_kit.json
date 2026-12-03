@@ -1,0 +1,143 @@
+{
+  "carga": {
+    "GET /api/cardapio": {
+      "num_requests": 1512,
+      "num_failures": 0,
+      "p95": 16,
+      "p99": 21,
+      "median": 13,
+      "total_rps": 12.585090069576209
+    },
+    "GET /api/pedidos/[id]": {
+      "num_requests": 555,
+      "num_failures": 0,
+      "p95": 4,
+      "p99": 7,
+      "median": 3,
+      "total_rps": 4.619527108872219
+    },
+    "GET /api/relatorio/vendas": {
+      "num_requests": 166,
+      "num_failures": 0,
+      "p95": 190,
+      "p99": 280,
+      "median": 110,
+      "total_rps": 1.3816963965275466
+    },
+    "POST /api/pedidos": {
+      "num_requests": 572,
+      "num_failures": 0,
+      "p95": 36,
+      "p99": 39,
+      "median": 33,
+      "total_rps": 4.761026137432269
+    },
+    "Aggregated": {
+      "num_requests": 2805,
+      "num_failures": 0,
+      "p95": 70,
+      "p99": 150,
+      "median": 13,
+      "total_rps": 23.347339712408242
+    },
+    "_periodo": {
+      "inicio": "2026-11-05T00:16:21Z",
+      "fim": "2026-11-05T00:18:21Z",
+      "duracao": "2 minutes"
+    }
+  },
+  "estresse": {
+    "GET /api/cardapio": {
+      "num_requests": 10151,
+      "num_failures": 0,
+      "p95": 16,
+      "p99": 24,
+      "median": 13,
+      "total_rps": 33.76828231711638
+    },
+    "GET /api/pedidos/[id]": {
+      "num_requests": 3943,
+      "num_failures": 0,
+      "p95": 5,
+      "p99": 8,
+      "median": 3,
+      "total_rps": 13.116770483340545
+    },
+    "GET /api/relatorio/vendas": {
+      "num_requests": 621,
+      "num_failures": 0,
+      "p95": 13000,
+      "p99": 17000,
+      "median": 700,
+      "total_rps": 2.065816502702125
+    },
+    "POST /api/pedidos": {
+      "num_requests": 4202,
+      "num_failures": 0,
+      "p95": 36,
+      "p99": 45,
+      "median": 33,
+      "total_rps": 13.978359008622109
+    },
+    "Aggregated": {
+      "num_requests": 18917,
+      "num_failures": 0,
+      "p95": 36,
+      "p99": 3600,
+      "median": 13,
+      "total_rps": 62.92922831178115
+    },
+    "_periodo": {
+      "inicio": "2026-11-05T00:18:22Z",
+      "fim": "2026-11-05T00:23:22Z",
+      "duracao": "5 minutes"
+    }
+  },
+  "pico": {
+    "GET /api/cardapio": {
+      "num_requests": 1375,
+      "num_failures": 0,
+      "p95": 59,
+      "p99": 110,
+      "median": 13,
+      "total_rps": 15.320508695778463
+    },
+    "GET /api/pedidos/[id]": {
+      "num_requests": 381,
+      "num_failures": 0,
+      "p95": 4,
+      "p99": 6,
+      "median": 3,
+      "total_rps": 4.245173682248432
+    },
+    "GET /api/relatorio/vendas": {
+      "num_requests": 149,
+      "num_failures": 0,
+      "p95": 550,
+      "p99": 930,
+      "median": 140,
+      "total_rps": 1.660186033215266
+    },
+    "POST /api/pedidos": {
+      "num_requests": 536,
+      "num_failures": 0,
+      "p95": 39,
+      "p99": 130,
+      "median": 33,
+      "total_rps": 5.972212844318004
+    },
+    "Aggregated": {
+      "num_requests": 2441,
+      "num_failures": 0,
+      "p95": 110,
+      "p99": 250,
+      "median": 13,
+      "total_rps": 27.198081255560165
+    },
+    "_periodo": {
+      "inicio": "2026-11-05T00:24:08Z",
+      "fim": "2026-11-05T00:25:37Z",
+      "duracao": "1 minute and 29 seconds"
+    }
+  }
+}
