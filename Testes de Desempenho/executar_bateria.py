@@ -23,10 +23,12 @@ Como cada parte zera o sistema
                        servidor (é justamente o estado deixado pelo estresse que se avalia).
 """
 import argparse
+import csv
 import json
 import os
 import subprocess
 import sys
+import threading
 import time
 import urllib.request
 from datetime import datetime
@@ -95,10 +97,84 @@ class Servidor:
         return None
 
 
+class MonitorRecursos:
+    """Amostra CPU e memória da máquina (e a CPU do servidor e do Locust) a cada 1 s, em
+    <execução>_recursos.csv, enquanto o Locust roda. Usa psutil (já instalado com o Locust)."""
+
+    def __init__(self, arquivo, proc_servidor, proc_locust):
+        import psutil
+        self.psutil = psutil
+        self.arquivo = arquivo
+        self.popen = {"servidor": proc_servidor, "locust": proc_locust}
+        self.procs = {"servidor": self._arvore(proc_servidor), "locust": self._arvore(proc_locust)}
+        self.parar_evento = threading.Event()
+        self.amostras = []
+        self.thread = threading.Thread(target=self._loop, daemon=True)
+        self.thread.start()
+
+    def _arvore(self, popen):
+        if popen is None:
+            return []
+        try:
+            p = self.psutil.Process(popen.pid)
+            lista = [p, *p.children(recursive=True)]
+            for x in lista:
+                x.cpu_percent(None)   # primeira leitura zera a referência
+            return lista
+        except self.psutil.Error:
+            return []
+
+    def _cpu_procs(self, nome):
+        # No Windows o python.exe do .venv é um lançador que cria o Python real como processo filho
+        # DEPOIS do Popen: a árvore é relida a cada amostra para incluir esse filho.
+        conhecidos = {p.pid for p in self.procs[nome]}
+        try:
+            raiz = self.psutil.Process(self.popen[nome].pid) if self.popen[nome] else None
+            for p in (raiz.children(recursive=True) if raiz else []):
+                if p.pid not in conhecidos:
+                    p.cpu_percent(None)          # referência inicial só dos novos
+                    self.procs[nome].append(p)
+        except self.psutil.Error:
+            pass
+        total = 0.0
+        for p in self.procs[nome]:
+            try:
+                total += p.cpu_percent(None)
+            except self.psutil.Error:
+                pass
+        return total / self.psutil.cpu_count()   # em % da máquina inteira
+
+    def _loop(self):
+        self.psutil.cpu_percent(None)
+        with open(self.arquivo, "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["timestamp", "cpu_maquina_pct", "memoria_maquina_pct", "memoria_usada_gb",
+                        "cpu_servidor_pct", "cpu_locust_pct"])
+            while not self.parar_evento.wait(1.0):
+                mem = self.psutil.virtual_memory()
+                linha = [int(time.time()), self.psutil.cpu_percent(None), mem.percent,
+                         round(mem.used / 1024 ** 3, 2), round(self._cpu_procs("servidor"), 1),
+                         round(self._cpu_procs("locust"), 1)]
+                self.amostras.append(linha)
+                w.writerow(linha)
+                f.flush()
+
+    def parar(self):
+        self.parar_evento.set()
+        self.thread.join(timeout=5)
+        if not self.amostras:
+            return None
+        col = list(zip(*self.amostras))
+        return {"arquivo": self.arquivo.name, "amostras": len(self.amostras),
+                "cpu_maquina_pico_pct": max(col[1]), "cpu_maquina_media_pct": round(sum(col[1]) / len(col[1]), 1),
+                "memoria_pico_pct": max(col[2]), "memoria_pico_gb": max(col[3]),
+                "cpu_servidor_pico_pct": max(col[4]), "cpu_locust_pico_pct": max(col[5])}
+
+
 def rodar(parte, nome, pasta, args_locust, servidor, env_extra=None, tipo="", rep="",
-          pausa_depois=PAUSA_ENTRE_EXECUCOES_S):
+          pausa_depois=PAUSA_ENTRE_EXECUCOES_S, recursos=True):
     """Uma execução do Locust. pausa_depois = 0 quando a próxima é a recuperação, que deve
-    começar logo depois do estresse."""
+    começar logo depois do estresse. recursos=True grava <execução>_recursos.csv (CPU/memória a cada 1 s)."""
     saida = RESULTADOS / pasta
     saida.mkdir(parents=True, exist_ok=True)
     prefixo = Path("resultados") / pasta / nome      # relativo a RAIZ (cwd do Locust)
@@ -112,7 +188,10 @@ def rodar(parte, nome, pasta, args_locust, servidor, env_extra=None, tipo="", re
     with open(RAIZ / f"{prefixo}.log", "w", encoding="utf-8") as log:
         log.write("$ " + " ".join(cmd) + "\n")   # "python" = o do .venv
         log.flush()
-        proc = subprocess.run([PY, *cmd[1:]], cwd=RAIZ, env=env, stdout=log, stderr=subprocess.STDOUT)
+        proc = subprocess.Popen([PY, *cmd[1:]], cwd=RAIZ, env=env, stdout=log, stderr=subprocess.STDOUT)
+        monitor = MonitorRecursos(RAIZ / f"{prefixo}_recursos.csv", servidor.proc, proc) if recursos else None
+        proc.wait()
+        picos = monitor.parar() if monitor else None
     fim = datetime.now()
     # tracebacks do Locust trazem caminhos absolutos (com o nome do usuário): deixa relativos
     arq_log = RAIZ / f"{prefixo}.log"
@@ -122,6 +201,8 @@ def rodar(parte, nome, pasta, args_locust, servidor, env_extra=None, tipo="", re
                 "duracao_s": round((fim - inicio).total_seconds(), 1), "codigo_saida": proc.returncode,
                 "reset_antes": reset_ok, "arquivos": f"resultados/{pasta}/{nome}",
                 "comando": " ".join(cmd[1:]), "env": env_extra or {}}
+    if picos:
+        registro["recursos"] = picos
     with open(REGISTRO, "a", encoding="utf-8") as f:
         f.write(json.dumps(registro, ensure_ascii=False) + "\n")
     print(f"           fim {fim:%H:%M:%S} ({registro['duracao_s']} s, saída {proc.returncode})", flush=True)
@@ -150,6 +231,22 @@ def desafio_a(a):
                 rodar("Desafio A", f"desafio_{tipo}_r{r}", "pacote-A",
                       ["-f", str(Path("pacote-A/desafio/locustfile_matricula.py")), "--stop-timeout", "15s"],
                       s, {"TIPO_TESTE": tipo}, tipo, str(r))
+    finally:
+        s.descer()
+
+
+def desafio_a_completo(a):
+    """Carga e pico do Desafio A SEM interrupção automática (CRITERIO_PARADA=0): no guia o critério
+    está na seção do Desafio B, e o Desafio A pede 2 min completos de carga e um pico que chegue à
+    descida para 20 usuários. As execuções originais (interrompidas) são mantidas."""
+    s = Servidor("A")
+    s.subir()
+    try:
+        for r in a.rep:
+            for tipo, nome in (("carga", "carga_completa"), ("pico", "pico_completo")):
+                rodar("Desafio A", f"desafio_{nome}_r{r}", "pacote-A",
+                      ["-f", str(Path("pacote-A/desafio/locustfile_matricula.py")), "--stop-timeout", "15s"],
+                      s, {"TIPO_TESTE": tipo, "CRITERIO_PARADA": "0"}, nome, str(r))
     finally:
         s.descer()
 
@@ -204,11 +301,12 @@ def projeto(a):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("parte", choices=["exemplo-A", "desafio-A", "exemplo-B", "desafio-B", "projeto"])
+    p.add_argument("parte", choices=["exemplo-A", "desafio-A", "desafio-A-completo", "exemplo-B", "desafio-B",
+                                     "projeto"])
     p.add_argument("--rep", default="1,2,3", type=lambda v: [int(x) for x in v.split(",")])
     p.add_argument("--tipos", default="carga,pico,estresse", type=lambda v: v.split(","))
     a = p.parse_args()
-    {"exemplo-A": exemplo_a, "desafio-A": desafio_a, "exemplo-B": exemplo_b,
+    {"exemplo-A": exemplo_a, "desafio-A": desafio_a, "desafio-A-completo": desafio_a_completo, "exemplo-B": exemplo_b,
      "desafio-B": desafio_b, "projeto": projeto}[a.parte](a)
 
 

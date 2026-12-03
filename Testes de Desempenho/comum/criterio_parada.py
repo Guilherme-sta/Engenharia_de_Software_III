@@ -40,7 +40,9 @@ log = logging.getLogger("criterio_parada")
 
 ESTADO = {
     "criterio": f"falhas > {LIMITE_FALHAS:.0%} por {JANELA_S} s ou p95 > {LIMITE_P95_MS} ms por {JANELA_S} s",
-    "interrompido": False,
+    "ativo": os.getenv("CRITERIO_PARADA", "1") != "0",   # CRITERIO_PARADA=0 -> só registra
+    "condicao_atingida": False,    # a condição de parada ocorreu (interrompendo ou não)
+    "interrompido": False,         # o teste foi de fato encerrado pelo critério
     "motivo": None,
     "tempo_decorrido_s": None,
     "usuarios_no_momento": None,
@@ -63,7 +65,7 @@ def _monitor(environment):
     seguidos_p95 = 0
     seguidos_falhas = 0
     inicio = None
-    ativo = os.getenv("CRITERIO_PARADA", "1") != "0"
+    ativo = ESTADO["ativo"]
     while True:
         gevent.sleep(1)
         if runner.state not in ("spawning", "running"):
@@ -89,8 +91,9 @@ def _monitor(environment):
             motivo = f"falhas na janela de 10 s = {taxa:.1%} (> {LIMITE_FALHAS:.0%}) por {JANELA_S} s seguidos"
         elif seguidos_p95 >= JANELA_S:
             motivo = f"p95 na janela de 10 s = {p95:.0f} ms (> {LIMITE_P95_MS} ms) por {JANELA_S} s seguidos"
-        if motivo and not ESTADO["interrompido"]:
+        if motivo and not ESTADO["condicao_atingida"]:     # registra só a 1ª ocorrência
             ESTADO.update(
+                condicao_atingida=True,
                 interrompido=ativo,
                 motivo=motivo if ativo else f"(apenas registrado, CRITERIO_PARADA=0) {motivo}",
                 tempo_decorrido_s=round(time.time() - inicio, 1),
@@ -116,6 +119,10 @@ def _ao_sair(environment, **_):
     if ESTADO["interrompido"]:
         print(f"\n[CRITÉRIO DE PARADA] teste INTERROMPIDO: {ESTADO['motivo']} "
               f"(t = {ESTADO['tempo_decorrido_s']} s, usuários = {ESTADO['usuarios_no_momento']})")
+    elif ESTADO["condicao_atingida"]:
+        print(f"\n[CRITÉRIO DE PARADA] DESLIGADO (CRITERIO_PARADA=0): a condição foi atingida em "
+              f"t = {ESTADO['tempo_decorrido_s']} s com {ESTADO['usuarios_no_momento']} usuários, mas o teste seguiu "
+              f"até o fim (pior p95 de janela = {ESTADO['pior_p95_janela_ms']} ms)")
     else:
         print(f"\n[CRITÉRIO DE PARADA] não acionado (pior p95 de janela = {ESTADO['pior_p95_janela_ms']} ms, "
               f"pior % de falhas de janela = {ESTADO['pior_falhas_janela_pct']} %)")

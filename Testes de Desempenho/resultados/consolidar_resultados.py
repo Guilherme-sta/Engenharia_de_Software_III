@@ -39,14 +39,16 @@ METAS = {
 # limite usado para dizer "a partir de quantos usuários o endpoint piora" (degradação)
 LIMITE_ENDPOINT_DESAFIO_A = {"GET /api/disciplinas": 800, "POST /api/matriculas": 800,
                              "GET /api/matriculas/[id]/comprovante": 1500}
-ORDEM_FASES = {"carga": 0, "pico": 1, "estresse": 2, "verif1": 0, "ref5": 1, "carga20": 2, "estresse50": 3,
+ORDEM_FASES = {"carga": 0, "carga_completa": 0.5, "pico": 1, "pico_completo": 1.5, "estresse": 2, "verif1": 0, "ref5": 1, "carga20": 2, "estresse50": 3,
                "estresse100": 4, "recuperacao20": 5, "carga30": 0, "estresse60": 1, "estresse120": 2,
                "recuperacao30": 3}
 NOME_FASE = {"verif1": "Verificação inicial (1 u)", "ref5": "Referência (5 u)", "carga20": "Carga nominal (20 u)",
              "estresse50": "Estresse 1 (50 u)", "estresse100": "Estresse 2 (100 u)",
              "recuperacao20": "Recuperação (20 u)", "carga30": "Carga (30 u)", "estresse60": "Estresse 1 (60 u)",
              "estresse120": "Estresse 2 (120 u)", "recuperacao30": "Recuperação (30 u)",
-             "carga": "Carga (100 alunos, 2 min)", "pico": "Pico (0→200 em 10 s)",
+             "carga": "Carga (100 alunos) – original, interrompida", "pico": "Pico (0→200) – original, interrompido",
+             "carga_completa": "Carga (100 alunos, 2 min) – completa, sem interrupção",
+             "pico_completo": "Pico (0→200 em 10 s, desce p/ 20) – completo, sem interrupção",
              "estresse": "Estresse (+50 a cada 30 s até 400)"}
 
 
@@ -220,6 +222,47 @@ def recuperacao(e, meta_p95, meta_falhas_pct, limite_s):
             "pior_p95_janela": max(s[1] for s in serie), "pior_falhas_janela_pct": round(max(s[2] for s in serie), 2)}
 
 
+def recuperacao_pico(e, meta_p95=800, meta_comp=1500, meta_falhas_pct=1.0):
+    """Pico completo: a partir da descida (usuários caem do máximo para 20), em quanto tempo a janela
+    de 10 s volta às metas (p95 geral, p95 do comprovante e erros técnicos) e fica lá até o fim."""
+    comp = "GET /api/matriculas/[id]/comprovante"
+    agg = [h for h in e["hist"] if h["Name"] == "Aggregated"]
+    if not agg:
+        return None
+    t0 = int(agg[0]["Timestamp"])
+    maximo = max(int(h["User Count"]) for h in agg)
+    i_max = next(i for i, h in enumerate(agg) if int(h["User Count"]) == maximo)
+    i_desc = next((i for i in range(i_max, len(agg)) if int(agg[i]["User Count"]) < maximo), None)
+    if i_desc is None:
+        return None
+    t_desc = int(agg[i_desc]["Timestamp"])
+    # fim da fase de 20 usuários: antes do encerramento (usuários caindo de 20 para 0)
+    fim = max((int(h["Timestamp"]) for h in agg[i_desc:] if int(h["User Count"]) >= 20), default=t_desc)
+    comp_p95 = {int(h["Timestamp"]): num(h["95%"]) for h in e["hist"] if h["Name"] == comp and h["95%"] not in ("N/A", "")}
+    serie = []
+    for i, h in enumerate(agg):
+        t = int(h["Timestamp"])
+        if t < t_desc or t > fim:
+            continue
+        antes = [a for a in agg[:i + 1] if int(a["Timestamp"]) <= t - 10]
+        dr = int(h["Total Request Count"]) - (int(antes[-1]["Total Request Count"]) if antes else 0)
+        df = int(h["Total Failure Count"]) - (int(antes[-1]["Total Failure Count"]) if antes else 0)
+        p95 = num(h["95%"])
+        if not dr or not p95:
+            continue
+        serie.append((t - t_desc, p95, comp_p95.get(t), 100.0 * df / dr, int(h["User Count"])))
+    ok_desde = None
+    for t, p95, pc, fp, _ in reversed(serie):
+        if p95 <= meta_p95 and (pc is None or pc <= meta_comp) and fp < meta_falhas_pct:
+            ok_desde = t
+        else:
+            break
+    ultimo_comp_acima = max((t for t, _, pc, _, _ in serie if pc is not None and pc > meta_comp), default=None)
+    return {"descida_em_t_s": t_desc - t0, "usuarios_max": maximo, "fase_20u_s": fim - t_desc,
+            "dentro_da_meta_desde_s": ok_desde, "ultimo_comprovante_acima_meta_s": ultimo_comp_acima,
+            "primeira": serie[0] if serie else None, "ultima": serie[-1] if serie else None}
+
+
 def intervalo_apos(execs, e, nome_anterior):
     ant = next((x for x in execs if x["nome"] == nome_anterior), None)
     if not ant:
@@ -249,6 +292,17 @@ def media_faixa(vals, fmt=f0):
     return f"{fmt(statistics.mean(vals))} ({fmt(min(vals))}–{fmt(max(vals))})"
 
 
+def interrupcao_txt(e):
+    c = e["criterio"]
+    if c.get("interrompido"):
+        return (f"sim: {c['motivo']} (t={c['tempo_decorrido_s']} s, {c['usuarios_no_momento']} u)")
+    if c.get("ativo") is False:
+        return ("não (critério desligado; condição seria atingida em t="
+                f"{c['tempo_decorrido_s']} s, {c['usuarios_no_momento']} u)" if c.get("condicao_atingida")
+                else "não (critério desligado)")
+    return "não"
+
+
 def contagem_negocio(e):
     i = e["integridade"]
     if e["parte"] != "Desafio A" or not i:
@@ -262,6 +316,15 @@ def observacoes(e, execs):
     if c.get("interrompido"):
         obs.append(f"INTERROMPIDA pelo critério: {c['motivo']} em t = {c['tempo_decorrido_s']} s com "
                    f"{c['usuarios_no_momento']} usuários")
+    elif c.get("ativo") is False:
+        obs.append("critério de parada DESLIGADO (CRITERIO_PARADA=0)"
+                   + (f"; a condição seria atingida em t = {c['tempo_decorrido_s']} s com "
+                      f"{c['usuarios_no_momento']} usuários" if c.get("condicao_atingida") else ""))
+    rec = e.get("recursos")
+    if rec:
+        obs.append(f"CPU máquina pico {rec['cpu_maquina_pico_pct']} % (média {rec['cpu_maquina_media_pct']} %), "
+                   f"memória pico {rec['memoria_pico_pct']} % ({rec['memoria_pico_gb']} GB); "
+                   f"CPU servidor pico {rec['cpu_servidor_pico_pct']} %")
     if e["n503"]:
         obs.append(f"{e['n503']} respostas 503")
     outras = [(n, err, k) for n, err, k in e["falhas_lista"] if "503" not in err]
@@ -420,7 +483,7 @@ def escrever_tabelas(execs, ref_kit):
                      f"{r.get('409_vagas_esgotadas', 0)} | {r.get('409_aluno_ja_matriculado', 0)} | {i.get('total_422', 0)} | "
                      f"{'SIM ' + str(ig.get('disciplinas_com_vagas_negativas')) if ig.get('disciplinas_com_vagas_negativas') else 'não'} | "
                      f"{'sim' if ig and not ig.get('divergencias') else ('NÃO ' + str(ig.get('divergencias')) if ig else '?')} | "
-                     f"{'sim: ' + e['criterio']['motivo'] + ' (t=' + str(e['criterio']['tempo_decorrido_s']) + ' s, ' + str(e['criterio']['usuarios_no_momento']) + ' u)' if e['criterio'].get('interrompido') else 'não'} |")
+                     f"{interrupcao_txt(e)} |")
         L += ["", "### Qual endpoint piora primeiro (p95 da janela de 10 s acima do limite por 3 s seguidos)", "",
               "Limites: oferta e matrícula 800 ms (meta geral), comprovante 1500 ms.", "",
               "| Execução | " + " | ".join(eps) + " |", "|" + "---|" * (len(eps) + 1)]
@@ -429,6 +492,36 @@ def escrever_tabelas(execs, ref_kit):
             L.append(f"| {e['nome']} | " + " | ".join(
                 "não passou" if not deg[n] else f"t={deg[n]['t_s']} s, {deg[n]['usuarios']} u ({f0(deg[n]['p95_janela'])} ms)"
                 for n in eps) + " |")
+        picos = [x for x in dA if x["tipo"] == "pico_completo"]
+        if picos:
+            L += ["", "### Recuperação do pico completo (depois da descida de 200 para 20 alunos)", "",
+                  "Janela de 10 s; t contado a partir da descida. Metas: p95 geral ≤ 800 ms, p95 comprovante ≤ 1500 ms, "
+                  "erros técnicos < 1 %.", "",
+                  "| Execução | Descida em t (s) | Duração da fase com 20 u (s) | 1ª janela após a descida: p95 geral / comprovante / % erros "
+                  "| Último instante com comprovante > 1500 ms (s) | Dentro das metas desde (s) | Última janela: p95 geral / comprovante / % erros |",
+                  "|---|---|---|---|---|---|---|"]
+            for e in picos:
+                r = recuperacao_pico(e)
+                if not r or not r["primeira"]:
+                    continue
+                p, u = r["primeira"], r["ultima"]
+                L.append(f"| {e['nome']} | {r['descida_em_t_s']} | {r['fase_20u_s']} | {f0(p[1])} / {f0(p[2])} / {p[3]:.2f} % "
+                         f"| {r['ultimo_comprovante_acima_meta_s'] if r['ultimo_comprovante_acima_meta_s'] is not None else '–'} "
+                         f"| {r['dentro_da_meta_desde_s'] if r['dentro_da_meta_desde_s'] is not None else 'não voltou'} "
+                         f"| {f0(u[1])} / {f0(u[2])} / {u[3]:.2f} % |")
+        com_rec = [x for x in dA if x.get("recursos")]
+        if com_rec:
+            L += ["", "### Recursos da máquina durante as execuções refeitas (psutil, 1 amostra/s)", "",
+                  "CPU do servidor em % da máquina inteira (12 processadores lógicos). A CPU do processo do Locust não foi "
+                  "medida nestas execuções: o python.exe do .venv é um lançador que cria o Python real como processo filho "
+                  "depois que o monitor começou, e o monitor só olhava a árvore inicial (corrigido depois em executar_bateria.py; "
+                  "a CPU da máquina inteira já inclui o Locust).", "",
+                  "| Execução | Amostras | CPU máquina pico / média (%) | Memória pico (% / GB) | CPU servidor pico (%) |",
+                  "|---|---|---|---|---|"]
+            for e in com_rec:
+                r = e["recursos"]
+                L.append(f"| {e['nome']} | {r['amostras']} | {r['cpu_maquina_pico_pct']} / {r['cpu_maquina_media_pct']} | "
+                         f"{r['memoria_pico_pct']} / {r['memoria_pico_gb']} | {r['cpu_servidor_pico_pct']} |")
         for e in [x for x in dA if x["tipo"] == "estresse"]:
             L += ["", f"p95 da janela de 10 s no fim de cada degrau – {e['nome']}:", "",
                   "| Usuários | " + " | ".join(eps) + " | Agregado |", "|" + "---|" * (len(eps) + 2)]

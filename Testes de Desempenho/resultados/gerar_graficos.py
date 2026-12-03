@@ -108,23 +108,30 @@ def graficos_patamares(chave, cfg):
         plt.close(fig)
 
 
-def grafico_estresse_desafio_a(rep):
-    p = RES / "pacote-A" / f"desafio_estresse_r{rep}_stats_history.csv"
+def grafico_desafio_a(execucao, titulo, saida, mostrar_criterio=True):
+    """Usuários (em cima), p95 da janela de 10 s por endpoint (meio) e, se houver
+    <execução>_recursos.csv, a CPU da máquina (embaixo), no mesmo eixo de tempo."""
+    p = RES / "pacote-A" / f"{execucao}_stats_history.csv"
     if not p.exists():
         return
     with open(p, encoding="utf-8") as f:
         linhas = list(csv.DictReader(f))
     t0 = int(linhas[0]["Timestamp"])
+    rec_csv = RES / "pacote-A" / f"{execucao}_recursos.csv"
+    recursos = list(csv.DictReader(open(rec_csv, encoding="utf-8"))) if rec_csv.exists() else []
     eps = [("GET /api/disciplinas", "oferta"), ("POST /api/matriculas", "matrícula"),
            ("GET /api/matriculas/[id]/comprovante", "comprovante")]
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(9, 6), sharex=True, gridspec_kw={"height_ratios": [1, 2.2]})
+    if recursos:
+        fig, (a1, a2, a3) = plt.subplots(3, 1, figsize=(9, 7.5), sharex=True,
+                                         gridspec_kw={"height_ratios": [1, 2.2, 1]})
+    else:
+        fig, (a1, a2) = plt.subplots(2, 1, figsize=(9, 6), sharex=True, gridspec_kw={"height_ratios": [1, 2.2]})
     agg = [l for l in linhas if l["Name"] == "Aggregated"]
     a1.step([int(l["Timestamp"]) - t0 for l in agg], [int(l["User Count"]) for l in agg], where="post",
             color=TEXTO2, linewidth=2)
     a1.set_ylabel("usuários")
     a1.yaxis.grid(True, color=GRADE)
-    a1.set_title(f"Desafio A – estresse (r{rep}): usuários e p95 da janela de 10 s por endpoint",
-                 loc="left", fontsize=11)
+    a1.set_title(titulo, loc="left", fontsize=11)
     for i, (nome, rot) in enumerate(eps):
         serie = [(int(l["Timestamp"]) - t0, float(l["95%"])) for l in linhas
                  if l["Name"] == nome and l["95%"] not in ("N/A", "")]
@@ -133,16 +140,26 @@ def grafico_estresse_desafio_a(rep):
             if rot == "comprovante":   # só o endpoint que se destaca leva rótulo direto (os outros se sobrepõem)
                 a2.annotate(rot, serie[-1], xytext=(4, 0), textcoords="offset points", color=TEXTO, fontsize=9,
                         va="center")
-    for lim, rot in ((800, "meta geral 800 ms"), (1500, "meta comprovante 1500 ms"),
-                     (2000, "critério de parada 2000 ms")):
+    linhas_ref = [(800, "meta geral 800 ms"), (1500, "meta comprovante 1500 ms")]
+    if mostrar_criterio:
+        linhas_ref.append((2000, "critério de parada 2000 ms"))
+    for lim, rot in linhas_ref:
         a2.axhline(lim, color=META, linestyle="--" if lim < 2000 else ":", linewidth=1)
         a2.annotate(rot, (0, lim), xytext=(2, 3), textcoords="offset points", color=TEXTO2, fontsize=8)
-    a2.set_ylabel("p95 da janela de 10 s (ms)")
-    a2.set_xlabel("tempo desde o início (s)")
+    a2.set_ylabel("p95 janela 10 s (ms)")
     a2.yaxis.grid(True, color=GRADE)
     a2.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, 0.93))
+    ultimo = a2
+    if recursos:
+        a3.plot([int(r["timestamp"]) - t0 for r in recursos], [float(r["cpu_maquina_pct"]) for r in recursos],
+                color=TEXTO2, linewidth=1.5)
+        a3.set_ylabel("CPU máquina (%)")
+        a3.set_ylim(0, 100)
+        a3.yaxis.grid(True, color=GRADE)
+        ultimo = a3
+    ultimo.set_xlabel("tempo desde o início (s)")
     fig.tight_layout()
-    fig.savefig(OUT / f"desafioA_estresse_usuarios_p95_r{rep}.png")
+    fig.savefig(OUT / saida)
     plt.close(fig)
 
 
@@ -151,7 +168,15 @@ def main():
     for chave, cfg in PARTES.items():
         graficos_patamares(chave, cfg)
     for rep in (1, 2, 3):
-        grafico_estresse_desafio_a(rep)
+        grafico_desafio_a(f"desafio_estresse_r{rep}",
+                          f"Desafio A – estresse (r{rep}): usuários e p95 da janela de 10 s por endpoint",
+                          f"desafioA_estresse_usuarios_p95_r{rep}.png")
+        grafico_desafio_a(f"desafio_carga_completa_r{rep}",
+                          f"Desafio A – carga completa, 100 alunos por 2 min (r{rep}), sem interrupção",
+                          f"desafioA_carga_completa_usuarios_p95_r{rep}.png", mostrar_criterio=False)
+        grafico_desafio_a(f"desafio_pico_completo_r{rep}",
+                          f"Desafio A – pico completo 0→200→20 (r{rep}): recuperação após a descida",
+                          f"desafioA_pico_completo_usuarios_p95_r{rep}.png", mostrar_criterio=False)
     print("gráficos em", OUT)
     for p in sorted(OUT.glob("*.png")):
         print(" -", p.name)

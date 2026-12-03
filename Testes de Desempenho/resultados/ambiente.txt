@@ -41,3 +41,16 @@ Condições das execuções
     (navegador Chrome, Epic Games Launcher), que não foram fechados; eles disputam
     CPU com o servidor e com o Locust e são uma fonte de variação entre repetições.
   - Uma execução por vez; o sistema roda em processo separado, em segundo plano.
+
+Execuções refeitas do Desafio A (carga_completa e pico_completo, 03/12/2026 a partir de ~18:55)
+  - Antes de rodar, tentamos fechar os programas em segundo plano (18:53):
+      * Epic Games Launcher (+ EpicWebHelper e EOSOverlayRenderer, 7 processos, ~377 MB): FECHADO
+        e não voltou durante as execuções.
+      * Google Chrome (27 processos, ~4,4 GB): as janelas foram fechadas e os processos em
+        segundo plano encerrados, mas o Chrome foi reaberto em seguida com uma janela em uso
+        (18 processos, ~2,9 GB). Ficou ABERTO durante as execuções refeitas.
+      * Memória livre: 3,7 GB antes -> 4,7 GB depois.
+  - Durante cada execução refeita, CPU e memória da máquina (e a CPU dos processos do servidor
+    e do Locust) foram gravadas a cada 1 s com psutil em <execução>_recursos.csv; os picos
+    ficam em execucoes.jsonl e no registro_execucoes.md. As execuções anteriores não têm esse
+    registro.

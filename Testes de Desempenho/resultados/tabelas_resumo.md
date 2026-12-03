@@ -39,8 +39,10 @@ Metas: p95 geral ≤ 800 ms; p95 comprovante ≤ 1500 ms; erros técnicos < 1 %;
 
 | Patamar | Rep. | Usuários (máx.) | p95 geral (ms) | req/s | % falhas | p95 GET /api/disciplinas (ms) | p95 POST /api/matriculas (ms) | p95 GET /api/matriculas/[id]/comprovante (ms) | 201 | 409 | 422 | Interrompidas | Decisão (r1/r2/r3) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Carga (100 alunos, 2 min) | 3 | 100 (100–100) | 2700 (1800–3400) | 28.6 (27.7–29.4) | 0.00 (0.00–0.00) | 48 (45–50) | 81 (79–84) | 6700 (6100–7800) | 94 (91–96) | 24 (22–27) | 0 (0–0) | 3 | nao atende / nao atende / nao atende |
-| Pico (0→200 em 10 s) | 3 | 200 (200–200) | 2100 (1600–2800) | 50.9 (48.8–52.6) | 0.25 (0.00–0.49) | 89 (75–97) | 133 (130–140) | 9367 (8200–10000) | 99 (94–101) | 112 (110–114) | 0 (0–0) | 3 | nao atende / nao atende / nao atende |
+| Carga (100 alunos) – original, interrompida | 3 | 100 (100–100) | 2700 (1800–3400) | 28.6 (27.7–29.4) | 0.00 (0.00–0.00) | 48 (45–50) | 81 (79–84) | 6700 (6100–7800) | 94 (91–96) | 24 (22–27) | 0 (0–0) | 3 | nao atende / nao atende / nao atende |
+| Carga (100 alunos, 2 min) – completa, sem interrupção | 3 | 100 (100–100) | 10000 (10000–10000) | 24.6 (24.3–25.0) | 8.62 (5.45–10.25) | 40 (36–43) | 83 (68–93) | 10000 (10000–10000) | 97 (96–98) | 29 (19–35) | 0 (0–0) | 0 | nao atende / nao atende / nao atende |
+| Pico (0→200) – original, interrompido | 3 | 200 (200–200) | 2100 (1600–2800) | 50.9 (48.8–52.6) | 0.25 (0.00–0.49) | 89 (75–97) | 133 (130–140) | 9367 (8200–10000) | 99 (94–101) | 112 (110–114) | 0 (0–0) | 3 | nao atende / nao atende / nao atende |
+| Pico (0→200 em 10 s, desce p/ 20) – completo, sem interrupção | 3 | 200 (200–200) | 2600 (1400–3400) | 40.1 (39.9–40.4) | 1.15 (0.91–1.57) | 55 (47–70) | 116 (99–140) | 10000 (10000–10000) | 101 (100–102) | 113 (108–118) | 0 (0–0) | 0 | nao atende / nao atende / nao atende |
 | Estresse (+50 a cada 30 s até 400) | 3 | 133 (100–150) | 1600 (1400–1800) | 26.6 (25.8–27.5) | 0.00 (0.00–0.00) | 69 (49–91) | 123 (89–150) | 5900 (4000–7200) | 95 (93–96) | 38 (28–48) | 0 (0–0) | 3 | nao atende / nao atende / nao atende |
 
 ### Por execução: metas, respostas de negócio e integridade
@@ -56,6 +58,12 @@ Metas: p95 geral ≤ 800 ms; p95 comprovante ≤ 1500 ms; erros técnicos < 1 %;
 | desafio_carga_r3 | 100 | 1800 | 7800 | 0.00 | 96 | 22 | 0 | 0 | não | sim | sim: p95 na janela de 10 s = 6300 ms (> 2000 ms) por 10 s seguidos (t=50.4 s, 100 u) |
 | desafio_pico_r3 | 200 | 1600 | 8200 | 0.00 | 94 | 110 | 0 | 0 | não | sim | sim: p95 na janela de 10 s = 4900 ms (> 2000 ms) por 10 s seguidos (t=33.3 s, 200 u) |
 | desafio_estresse_r3 | 100 | 1800 | 4000 | 0.00 | 93 | 28 | 0 | 0 | não | sim | sim: p95 na janela de 10 s = 2700 ms (> 2000 ms) por 10 s seguidos (t=53.4 s, 100 u) |
+| desafio_carga_completa_r1 | 100 | 10000 | 10000 | 10.25 | 96 | 35 | 0 | 0 | não | sim | não (critério desligado; condição seria atingida em t=36.2 s, 100 u) |
+| desafio_pico_completo_r1 | 200 | 3000 | 10000 | 1.57 | 102 | 118 | 0 | 0 | não | sim | não (critério desligado; condição seria atingida em t=30.1 s, 200 u) |
+| desafio_carga_completa_r2 | 100 | 10000 | 10000 | 10.15 | 98 | 32 | 0 | 0 | não | sim | não (critério desligado; condição seria atingida em t=36.2 s, 100 u) |
+| desafio_pico_completo_r2 | 200 | 1400 | 10000 | 0.98 | 100 | 114 | 0 | 0 | não | sim | não (critério desligado; condição seria atingida em t=39.3 s, 200 u) |
+| desafio_carga_completa_r3 | 100 | 10000 | 10000 | 5.45 | 96 | 19 | 0 | 0 | não | sim | não (critério desligado; condição seria atingida em t=32.2 s, 100 u) |
+| desafio_pico_completo_r3 | 200 | 3400 | 10000 | 0.91 | 100 | 108 | 0 | 0 | não | sim | não (critério desligado; condição seria atingida em t=32.2 s, 200 u) |
 
 ### Qual endpoint piora primeiro (p95 da janela de 10 s acima do limite por 3 s seguidos)
 
@@ -72,6 +80,35 @@ Limites: oferta e matrícula 800 ms (meta geral), comprovante 1500 ms.
 | desafio_carga_r3 | não passou | não passou | t=31 s, 100 u (1600 ms) |
 | desafio_pico_r3 | não passou | não passou | t=17 s, 200 u (2200 ms) |
 | desafio_estresse_r3 | não passou | não passou | t=40 s, 100 u (1800 ms) |
+| desafio_carga_completa_r1 | não passou | não passou | t=25 s, 100 u (2400 ms) |
+| desafio_pico_completo_r1 | não passou | não passou | t=14 s, 200 u (2800 ms) |
+| desafio_carga_completa_r2 | não passou | não passou | t=24 s, 100 u (2300 ms) |
+| desafio_pico_completo_r2 | não passou | não passou | t=14 s, 200 u (1700 ms) |
+| desafio_carga_completa_r3 | não passou | não passou | t=22 s, 100 u (2400 ms) |
+| desafio_pico_completo_r3 | não passou | não passou | t=17 s, 200 u (2900 ms) |
+
+### Recuperação do pico completo (depois da descida de 200 para 20 alunos)
+
+Janela de 10 s; t contado a partir da descida. Metas: p95 geral ≤ 800 ms, p95 comprovante ≤ 1500 ms, erros técnicos < 1 %.
+
+| Execução | Descida em t (s) | Duração da fase com 20 u (s) | 1ª janela após a descida: p95 geral / comprovante / % erros | Último instante com comprovante > 1500 ms (s) | Dentro das metas desde (s) | Última janela: p95 geral / comprovante / % erros |
+|---|---|---|---|---|---|---|
+| desafio_pico_completo_r1 | 42 | 49 | 6400 / 8800 / 0.00 % | 34 | 35 | 260 / 600 / 0.00 % |
+| desafio_pico_completo_r2 | 42 | 49 | 7300 / 8400 / 0.00 % | 29 | 30 | 260 / 300 / 0.00 % |
+| desafio_pico_completo_r3 | 40 | 51 | 7700 / 9600 / 0.00 % | 35 | 36 | 260 / 480 / 0.00 % |
+
+### Recursos da máquina durante as execuções refeitas (psutil, 1 amostra/s)
+
+CPU do servidor em % da máquina inteira (12 processadores lógicos). A CPU do processo do Locust não foi medida nestas execuções: o python.exe do .venv é um lançador que cria o Python real como processo filho depois que o monitor começou, e o monitor só olhava a árvore inicial (corrigido depois em executar_bateria.py; a CPU da máquina inteira já inclui o Locust).
+
+| Execução | Amostras | CPU máquina pico / média (%) | Memória pico (% / GB) | CPU servidor pico (%) |
+|---|---|---|---|---|
+| desafio_carga_completa_r1 | 130 | 52.6 / 20.5 | 70.1 / 11.0 | 2.6 |
+| desafio_pico_completo_r1 | 91 | 66.3 / 25.7 | 74.2 / 11.63 | 5.5 |
+| desafio_carga_completa_r2 | 130 | 52.7 / 21.3 | 75.1 / 11.77 | 3.6 |
+| desafio_pico_completo_r2 | 91 | 73.2 / 34.5 | 81.1 / 12.72 | 7.8 |
+| desafio_carga_completa_r3 | 130 | 53.7 / 19.5 | 80.6 / 12.64 | 3.5 |
+| desafio_pico_completo_r3 | 91 | 51.5 / 24.1 | 77.9 / 12.22 | 7.5 |
 
 p95 da janela de 10 s no fim de cada degrau – desafio_estresse_r1:
 

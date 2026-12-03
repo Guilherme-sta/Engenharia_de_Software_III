@@ -41,3 +41,9 @@ Projeto anterior - reserva de laboratorios,r3,2026-12-03,carga30,30,3,89,1271,12
 Projeto anterior - reserva de laboratorios,r3,2026-12-03,estresse60,60,6,89,2533,15,70,28.29,2.80,nao atende,falhas 2.80 % (meta ≤ 0.5 %); 104 reserva(s) confirmada(s) e não gravada(s)
 Projeto anterior - reserva de laboratorios,r3,2026-12-03,estresse120,120,12,90,4980,38,200,55.35,7.41,nao atende,falhas 7.41 % (meta ≤ 0.5 %); 350 reserva(s) confirmada(s) e não gravada(s)
 Projeto anterior - reserva de laboratorios,r3,2026-12-03,recuperacao30,30,3,89,1277,14,110,14.27,3.13,nao atende,falhas 3.13 % (meta ≤ 0.5 %); 27 reserva(s) confirmada(s) e não gravada(s)
+Desafio A - matricula,r1,2026-12-03,carga_completa,100,shape,131,3162,27,10000,24.26,10.25,nao atende,p95 geral 10000 ms > 800 ms; falhas 10.25 % (meta < 1.0 %); p95 GET /api/matriculas/[id]/comprovante 10000 ms > 1500 ms
+Desafio A - matricula,r1,2026-12-03,pico_completo,200,shape,91,3639,29,3000,39.95,1.57,nao atende,p95 geral 3000 ms > 800 ms; falhas 1.57 % (meta < 1.0 %); p95 GET /api/matriculas/[id]/comprovante 10000 ms > 1500 ms
+Desafio A - matricula,r2,2026-12-03,carga_completa,100,shape,130,3201,32,10000,24.50,10.15,nao atende,p95 geral 10000 ms > 800 ms; falhas 10.15 % (meta < 1.0 %); p95 GET /api/matriculas/[id]/comprovante 10000 ms > 1500 ms
+Desafio A - matricula,r2,2026-12-03,pico_completo,200,shape,91,3690,33,1400,40.36,0.98,nao atende,p95 geral 1400 ms > 800 ms; p95 GET /api/matriculas/[id]/comprovante 10000 ms > 1500 ms
+Desafio A - matricula,r3,2026-12-03,carga_completa,100,shape,130,3247,32,10000,24.97,5.45,nao atende,p95 geral 10000 ms > 800 ms; falhas 5.45 % (meta < 1.0 %); p95 GET /api/matriculas/[id]/comprovante 10000 ms > 1500 ms
+Desafio A - matricula,r3,2026-12-03,pico_completo,200,shape,91,3612,34,3400,39.91,0.91,nao atende,p95 geral 3400 ms > 800 ms; p95 GET /api/matriculas/[id]/comprovante 10000 ms > 1500 ms

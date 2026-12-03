@@ -159,6 +159,7 @@ roda uma execução por vez e anota os tempos em `resultados/execucoes.jsonl`.
 ```powershell
 python executar_bateria.py exemplo-A
 python executar_bateria.py desafio-A      # 3 x (carga, pico, estresse)
+python executar_bateria.py desafio-A-completo   # 3 x (carga, pico) sem interrupção (CRITERIO_PARADA=0) + CPU/memória a cada 1 s
 python executar_bateria.py exemplo-B
 python executar_bateria.py desafio-B      # 3 x 6 fases
 python executar_bateria.py projeto        # 3 x 4 fases
@@ -176,8 +177,9 @@ Médias das repetições (mín.–máx.); p95 em ms. Linha a linha em
 |---|---|---|---|---|---|---|---|
 | Exemplo A | carga 50 u | 81 | 23,1 | 0,00 | p95 ≤ 500, relatório ≤ 2000 | atende | [HTML](resultados/pacote-A/exemplo_carga.html) |
 | Exemplo A | estresse até 250 u | 63 (relatório 14000) | 60,7 | 0,00 | idem | não atende: relatório de vendas é o gargalo | [HTML](resultados/pacote-A/exemplo_estresse.html) |
-| Desafio A | carga 100 alunos | 2700 (1800–3400) | 28,6 | 0,00 | p95 ≤ 800, comprovante ≤ 1500, erros < 1 % | não atende ×3 (comprovante 6100–7800; interrompida) | [HTML](resultados/pacote-A/desafio_carga_r1.html) |
-| Desafio A | pico 0→200 | 2100 (1600–2800) | 50,9 | 0,25 | idem | não atende ×3 (interrompida) | [HTML](resultados/pacote-A/desafio_pico_r1.html) |
+| Desafio A | **carga 100 alunos, 2 min completos** | 10000 (10000–10000) | 24,6 | 8,62 (`HTTP 0`) | p95 ≤ 800, comprovante ≤ 1500, erros < 1 % | **não atende ×3** (comprovante chega ao timeout de 10 s) | [HTML](resultados/pacote-A/desafio_carga_completa_r1.html) |
+| Desafio A | pico 0→200→20, completo | 2600 (1400–3400) | 40,1 | 1,15 | idem | não atende ×3; **volta às metas 30–36 s após a descida** | [HTML](resultados/pacote-A/desafio_pico_completo_r1.html) |
+| Desafio A | carga / pico originais | 2700 / 2100 | 28,6 / 50,9 | 0,00 / 0,25 | idem | não atende ×3 (interrompidas pelo critério; mantidas) | [HTML](resultados/pacote-A/desafio_carga_r1.html) |
 | Desafio A | estresse +50/30 s | 1600 (1400–1800) | 26,6 | 0,00 | idem | não atende ×3: comprovante passa de 1,5 s com 100 alunos | [HTML](resultados/pacote-A/desafio_estresse_r2.html) |
 | Exemplo B | carga 20 u | 47 | 42,4 | 0,00 (0 × 503) | p95 ≤ 500, falhas ≤ 1 % | atende | [HTML](resultados/pacote-B/exemplo_carga20_r1.html) |
 | Desafio B | carga nominal 20 u | 46 (45–47) | 42,7 | 0,00 | p95 ≤ 500, falhas ≤ 1 % | atende ×3 | [HTML](resultados/pacote-B/desafio_carga20_r1.html) |
@@ -197,8 +199,13 @@ confirmadas que não foram gravadas ([evidência](resultados/projeto-anterior/ca
 - **127.0.0.1 em vez de localhost no Pacote A.** Nesta máquina `localhost` resolve primeiro para IPv6
   (`::1`), o Flask só escuta IPv4 e fecha a conexão a cada resposta: toda requisição a `localhost`
   levava ~2,1 s a mais ([`diagnostico_localhost.txt`](resultados/diagnostico_localhost.txt)).
-- **Critério de interrupção** do guia aplicado em todas as execuções (`comum/criterio_parada.py`). O
-  motivo de cada interrupção fica em `<execução>_criterio.json`.
+- **Critério de interrupção** do guia (`comum/criterio_parada.py`) aplicado por padrão; o motivo de cada
+  interrupção fica em `<execução>_criterio.json`. Com `CRITERIO_PARADA=0` ele só registra quando a condição
+  seria atingida e deixa o teste seguir: usado para refazer a carga (2 min completos) e o pico (até a
+  descida para 20) do Desafio A, porque no guia o critério está na seção do Desafio B. As execuções
+  originais, interrompidas, foram mantidas.
+- **CPU e memória** da máquina (psutil, 1 amostra/s) ficam em `<execução>_recursos.csv` nas execuções
+  refeitas do Desafio A; os picos estão em `resultados/registro_execucoes.md`.
 - `--csv-full-history` é usado em todas as execuções: só com ele o `_stats_history.csv` traz o p95 da janela
   de 10 s e uma linha por endpoint.
 - Não versionamos `.venv/`, `__pycache__/` nem `.pytest_cache/`.
