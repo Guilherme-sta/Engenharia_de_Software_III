@@ -40,3 +40,16 @@ Os três XML oficiais registram aprovação de CT01 a CT08, totalizando 24 aprov
 - Na tentativa inicial da Etapa 3, o Selenium Manager ficou aguardando a resolução do driver e a consulta ao catálogo externo expirou. A execução preliminar completa e as rodadas oficiais usaram o driver local. A sessão de verificação e as três rodadas oficiais abriram o Chrome normalmente.
 - Na preparação da Etapa 4, o PowerShell recusou a passagem dos caminhos ao `Get-FileHash` pelo pipeline. O comando foi ajustado para `-LiteralPath` antes do início das rodadas. Essa ocorrência e a espera pelo driver dizem respeito à preparação do ambiente. Nenhum defeito da aplicação foi observado nos casos executados.
 - Na revisão final, o pytest coletou os 14 testes HTTP e os oito Selenium sem executá-los. A coleta emitiu um aviso de depreciação do Starlette sobre o uso de HTTPX pelo `TestClient`.
+
+## Manutenção posterior
+
+Depois das rodadas oficiais, as datas fixas de janeiro de 2027 (`'2027-01-10'` a
+`'2027-01-17'`) em `tests/test_reservas.py` foram trocadas por datas relativas ao dia da
+execução, pelo helper `data_futura(dias)` (hoje + 10 a 17 dias). Sem isso, os testes
+passariam a falhar quando essas datas ficassem no passado, porque a API rejeita reservas
+para datas passadas. As relações entre os casos foram mantidas: o caso de conflito usa o
+mesmo dia nas duas reservas, os demais usam dias distintos, e os horários e as asserções
+não mudaram.
+
+A suíte alterada foi conferida numa cópia da pasta do projeto: 14 testes aprovados. Os
+relatórios oficiais `api_execucao1..3` correspondem à versão anterior, com as datas fixas.

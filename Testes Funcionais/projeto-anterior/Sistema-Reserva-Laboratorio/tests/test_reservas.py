@@ -1,8 +1,13 @@
 from fastapi.testclient import TestClient
 from app.main import app
 import json
+from datetime import date, timedelta
 
 client = TestClient(app)
+
+def data_futura(dias):
+    """Data ISO a `dias` dias de hoje; evita datas fixas que ficariam no passado."""
+    return (date.today() + timedelta(days=dias)).isoformat()
 
 def setup_function():
     for f in ['data/laboratorios.json', 'data/reservas.json']:
@@ -17,7 +22,7 @@ def test_solicitar_reserva_sucesso():
     lab = _criar_lab('Lab R1')
     r = client.post('/reservas/', json={
         'laboratorio_id': lab['id'], 'solicitante': 'Guilherme',
-        'data': '2027-01-10', 'hora_inicio': '08:00', 'hora_fim': '10:00'
+        'data': data_futura(10), 'hora_inicio': '08:00', 'hora_fim': '10:00'
     })
     assert r.status_code == 201
     assert r.json()['status'] == 'pendente'
@@ -25,7 +30,7 @@ def test_solicitar_reserva_sucesso():
 def test_solicitar_reserva_laboratorio_inexistente():
     r = client.post('/reservas/', json={
         'laboratorio_id': 'id-falso', 'solicitante': 'Guilherme',
-        'data': '2027-01-11', 'hora_inicio': '08:00', 'hora_fim': '10:00'
+        'data': data_futura(11), 'hora_inicio': '08:00', 'hora_fim': '10:00'
     })
     assert r.status_code == 422
 
@@ -33,7 +38,7 @@ def test_aprovar_reserva():
     lab = _criar_lab('Lab R2')
     reserva = client.post('/reservas/', json={
         'laboratorio_id': lab['id'], 'solicitante': 'Nicolas',
-        'data': '2027-01-12', 'hora_inicio': '09:00', 'hora_fim': '11:00'
+        'data': data_futura(12), 'hora_inicio': '09:00', 'hora_fim': '11:00'
     }).json()
     r = client.patch(f'/reservas/{reserva["id"]}/avaliar',
                      json={'acao': 'aprovar'})
@@ -44,7 +49,7 @@ def test_rejeitar_reserva_sem_justificativa():
     lab = _criar_lab('Lab R3')
     reserva = client.post('/reservas/', json={
         'laboratorio_id': lab['id'], 'solicitante': 'Marcos',
-        'data': '2027-01-13', 'hora_inicio': '14:00', 'hora_fim': '16:00'
+        'data': data_futura(13), 'hora_inicio': '14:00', 'hora_fim': '16:00'
     }).json()
     r = client.patch(f'/reservas/{reserva["id"]}/avaliar',
                      json={'acao': 'rejeitar', 'justificativa': None})
@@ -54,7 +59,7 @@ def test_rejeitar_reserva_com_justificativa():
     lab = _criar_lab('Lab R4')
     reserva = client.post('/reservas/', json={
         'laboratorio_id': lab['id'], 'solicitante': 'Marcos',
-        'data': '2027-01-14', 'hora_inicio': '14:00', 'hora_fim': '16:00'
+        'data': data_futura(14), 'hora_inicio': '14:00', 'hora_fim': '16:00'
     }).json()
     r = client.patch(f'/reservas/{reserva["id"]}/avaliar',
                      json={'acao': 'rejeitar', 'justificativa': 'Manutenção'})
@@ -65,12 +70,12 @@ def test_conflito_de_horario():
     lab = _criar_lab('Lab R5')
     r1 = client.post('/reservas/', json={
         'laboratorio_id': lab['id'], 'solicitante': 'Nicolas',
-        'data': '2027-01-15', 'hora_inicio': '09:00', 'hora_fim': '11:00'
+        'data': data_futura(15), 'hora_inicio': '09:00', 'hora_fim': '11:00'
     }).json()
     client.patch(f'/reservas/{r1["id"]}/avaliar', json={'acao': 'aprovar'})
     r = client.post('/reservas/', json={
         'laboratorio_id': lab['id'], 'solicitante': 'Marcos',
-        'data': '2027-01-15', 'hora_inicio': '10:00', 'hora_fim': '12:00'
+        'data': data_futura(15), 'hora_inicio': '10:00', 'hora_fim': '12:00'
     })
     assert r.status_code == 422
 
@@ -78,7 +83,7 @@ def test_cancelar_reserva_sucesso():
     lab = _criar_lab('Lab R6')
     reserva = client.post('/reservas/', json={
         'laboratorio_id': lab['id'], 'solicitante': 'Guilherme',
-        'data': '2027-01-16', 'hora_inicio': '14:00', 'hora_fim': '16:00'
+        'data': data_futura(16), 'hora_inicio': '14:00', 'hora_fim': '16:00'
     }).json()
     r = client.patch(f'/reservas/{reserva["id"]}/cancelar',
                      json={'solicitante': 'Guilherme'})
@@ -90,7 +95,7 @@ def test_cancelar_reserva_solicitante_errado():
     lab = _criar_lab('Lab R7')
     reserva = client.post('/reservas/', json={
         'laboratorio_id': lab['id'], 'solicitante': 'Guilherme',
-        'data': '2027-01-17', 'hora_inicio': '08:00', 'hora_fim': '10:00'
+        'data': data_futura(17), 'hora_inicio': '08:00', 'hora_fim': '10:00'
     }).json()
     r = client.patch(f'/reservas/{reserva["id"]}/cancelar',
                      json={'solicitante': 'Intruso'})

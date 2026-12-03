@@ -126,7 +126,7 @@ PATCH /reservas/{id}/avaliar
 
 ## Testes originais da API
 
-O `setup_function` sobrescreve ambos os JSON no início de cada caso. Execute os 14 testes em uma cópia isolada. As datas fixas de janeiro de 2027 nesses testes serão rejeitadas quando ficarem no passado.
+O `setup_function` sobrescreve ambos os JSON no início de cada caso. Execute os 14 testes em uma cópia isolada. As datas das reservas são calculadas a partir do dia da execução (`data_futura()`), para não ficarem no passado.
 
 ```bash
 copia_api="$(mktemp -d)"
