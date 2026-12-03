@@ -1,0 +1,24 @@
+$ python -m locust -f pacote-B\desafio\desafio_locust.py -u 20 -r 2 -t 90s --stop-timeout 5s --host http://127.0.0.1:8000 --headless --only-summary --csv resultados\pacote-B\desafio_carga20_r3 --csv-full-history --html resultados\pacote-B\desafio_carga20_r3.html
+[2026-12-03 17:43:44,099] DESKTOP-36JEUPM/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-03 17:43:44,101] DESKTOP-36JEUPM/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-03 17:43:44,102] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 20 users at a rate of 2.00 per second
+[2026-12-03 17:43:53,173] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"Visitante": 20} (20 total users)
+[2026-12-03 17:45:13,592] DESKTOP-36JEUPM/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-03 17:45:14,023] DESKTOP-36JEUPM/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /api/cursos                                                                 2646     0(0.00%) |     38      33      70     37 |   29.46        0.00
+GET      GET /api/cursos/1                                                               1188     0(0.00%) |     38      33     335     37 |   13.23        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      3834     0(0.00%) |     38      33     335     37 |   42.69        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /api/cursos                                                                        37     39     40     41     42     45     49     55     68     70     70   2646
+GET      GET /api/cursos/1                                                                      37     39     40     41     43     45     49     57    330    335    335   1188
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             37     39     40     41     42     45     49     55     71    335    335   3834
+
+
+[CRITÉRIO DE PARADA] não acionado (pior p95 de janela = 48 ms, pior % de falhas de janela = 0.0 %)

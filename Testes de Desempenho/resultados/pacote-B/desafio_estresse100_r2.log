@@ -1,0 +1,31 @@
+$ python -m locust -f pacote-B\desafio\desafio_locust.py -u 100 -r 10 -t 90s --stop-timeout 5s --host http://127.0.0.1:8000 --headless --only-summary --csv resultados\pacote-B\desafio_estresse100_r2 --csv-full-history --html resultados\pacote-B\desafio_estresse100_r2.html
+[2026-12-03 17:39:30,930] DESKTOP-36JEUPM/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-03 17:39:30,933] DESKTOP-36JEUPM/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-03 17:39:30,934] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 100 users at a rate of 10.00 per second
+[2026-12-03 17:39:39,970] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"Visitante": 100} (100 total users)
+[2026-12-03 17:39:54,116] DESKTOP-36JEUPM/WARNING/criterio_parada: [CRITÉRIO DE PARADA] falhas na janela de 10 s = 30.5% (> 20%) por 10 s seguidos | usuários = 100 | t = 22 s
+[2026-12-03 17:39:54,654] DESKTOP-36JEUPM/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /api/cursos                                                                 2526  604(23.91%) |    123      33     555    130 |  106.96       25.57
+GET      GET /api/cursos/1                                                               1042  278(26.68%) |    125      33     553    130 |   44.12       11.77
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      3568  882(24.72%) |    123      33     555    130 |  151.08       37.35
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /api/cursos                                                                       130    140    140    140    150    150    160    170    550    555    555   2526
+GET      GET /api/cursos/1                                                                     130    140    140    140    150    150    170    180    450    550    550   1042
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            130    140    140    140    150    150    160    170    550    555    555   3568
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+604                GET GET /api/cursos: HTTP 503                                                                       
+278                GET GET /api/cursos/1: HTTP 503                                                                     
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+
+[CRITÉRIO DE PARADA] teste INTERROMPIDO: falhas na janela de 10 s = 30.5% (> 20%) por 10 s seguidos (t = 22.2 s, usuários = 100)
