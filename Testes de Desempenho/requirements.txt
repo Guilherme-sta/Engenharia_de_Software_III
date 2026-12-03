@@ -1,0 +1,12 @@
+# Trabalho 1 - Testes de desempenho (Python 3.11)
+# Sistema do Pacote A
+flask>=3.0,<4
+# Gerador de carga (os dois pacotes e o projeto anterior)
+locust>=2.31,<3
+# Sistema do projeto anterior (Reserva de Laboratórios)
+fastapi>=0.110,<1
+uvicorn>=0.30,<1
+pydantic>=2,<3
+httpx>=0.27,<1
+# Gráficos do relatório
+matplotlib>=3.8,<4
