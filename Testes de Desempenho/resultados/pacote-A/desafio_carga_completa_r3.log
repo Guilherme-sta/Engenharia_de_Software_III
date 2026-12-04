@@ -1,0 +1,42 @@
+$ python -m locust -f pacote-A\desafio\locustfile_matricula.py --stop-timeout 15s --host http://127.0.0.1:5000 --headless --only-summary --csv resultados\pacote-A\desafio_carga_completa_r3 --csv-full-history --html resultados\pacote-A\desafio_carga_completa_r3.html
+[2026-12-03 19:03:12,854] DESKTOP-36JEUPM/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-03 19:03:12,855] DESKTOP-36JEUPM/INFO/locust.runners: Shape test starting.
+[2026-12-03 19:03:12,856] DESKTOP-36JEUPM/INFO/locust.runners: Shape worker starting
+[2026-12-03 19:03:12,856] DESKTOP-36JEUPM/INFO/locust.runners: Shape test updating to 100 users at 10.00 spawn rate
+[2026-12-03 19:03:12,859] DESKTOP-36JEUPM/INFO/locust.runners: Ramping to 100 users at a rate of 10.00 per second
+[2026-12-03 19:03:21,904] DESKTOP-36JEUPM/INFO/locust.runners: All users spawned: {"Aluno": 100} (100 total users)
+[2026-12-03 19:03:46,061] DESKTOP-36JEUPM/WARNING/criterio_parada: [CRITÉRIO DE PARADA] p95 na janela de 10 s = 3500 ms (> 2000 ms) por 10 s seguidos | usuários = 100 | t = 32 s
+[2026-12-03 19:05:12,972] DESKTOP-36JEUPM/INFO/locust.runners: Shape test stopping
+[2026-12-03 19:05:22,912] DESKTOP-36JEUPM/INFO/locust.main: Shape test completed, shutting down
+[2026-12-03 19:05:22,946] DESKTOP-36JEUPM/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /api/disciplinas                                                            2627     0(0.00%) |     32      23      82     31 |   20.20        0.00
+GET      GET /api/matriculas/[id]/comprovante                                             505  177(35.05%) |   7447     256   10025   8700 |    3.88        1.36
+POST     POST /api/matriculas                                                             115     0(0.00%) |     65      56     102     62 |    0.88        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      3247   177(5.45%) |   1186      23   10025     32 |   24.97        1.36
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /api/disciplinas                                                                   31     33     34     35     38     42     52     57     71     82     82   2627
+GET      GET /api/matriculas/[id]/comprovante                                                 8700  10000  10000  10000  10000  10000  10000  10000  10000  10000  10000    505
+POST     POST /api/matriculas                                                                   62     65     66     69     82     93     97    100    100    100    100    115
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             32     36     40     57   7700  10000  10000  10000  10000  10000  10000   3247
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+177                GET GET /api/matriculas/[id]/comprovante: HTTP 0                                                    
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+[INTEGRIDADE] vagas finais: {'ES3': 0, 'BD2': 0, 'PW2': 0, 'RED': 0, 'IHC': 0, 'EMP': 0, 'MOB': 0}
+[INTEGRIDADE] NENHUMA disciplina com vagas negativas
+[INTEGRIDADE] vagas consumidas = soma das matrículas 201: SIM
+
+[RESPOSTAS] 201 = 96 | 409 = 19 | 422 = 0 | detalhes: {'201': 96, '409_vagas_esgotadas': 19, 'alunos_que_desistiram': 4, 'usuarios_com_aluno': 100, 'usuarios_virtuais': 100}
+[METAS] p95 geral = 10000 ms (meta 800) | p95 comprovante = 10000 ms (meta 1500) | erros técnicos = 5.45% (meta < 1%) -> NÃO ATENDIDAS
+
+[CRITÉRIO DE PARADA] DESLIGADO (CRITERIO_PARADA=0): a condição foi atingida em t = 32.2 s com 100 usuários, mas o teste seguiu até o fim (pior p95 de janela = 10000 ms)

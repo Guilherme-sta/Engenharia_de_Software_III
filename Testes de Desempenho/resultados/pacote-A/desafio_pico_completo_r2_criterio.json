@@ -1,0 +1,13 @@
+{
+  "criterio": "falhas > 20% por 10 s ou p95 > 2000 ms por 10 s",
+  "ativo": false,
+  "condicao_atingida": true,
+  "interrompido": false,
+  "motivo": "(apenas registrado, CRITERIO_PARADA=0) p95 na janela de 10 s = 6700 ms (> 2000 ms) por 10 s seguidos",
+  "tempo_decorrido_s": 39.3,
+  "usuarios_no_momento": 200,
+  "pior_p95_janela_ms": 10000,
+  "pior_falhas_janela_pct": 9.65,
+  "segundos_com_p95_acima": 39,
+  "segundos_com_falhas_acima": 0
+}

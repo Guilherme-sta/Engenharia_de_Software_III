@@ -54,7 +54,7 @@ de carga na mesma máquina (ver seção 2).
 | Repetições | 3 de cada perfil (`carga_r1..r3`, `pico_r1..r3`, `estresse_r1..r3`), intercaladas (r1 de todos, depois r2, depois r3) e com o sistema zerado antes de cada uma. |
 | Metas (SLA da coordenação) | Com 100 alunos por 2 min: **p95 geral ≤ 800 ms**, **p95 do comprovante ≤ 1,5 s**, **erros técnicos (5xx, timeout) < 1 %**. 409/422 não contam como erro técnico. **Nunca vagas negativas.** As mesmas metas são usadas como referência no pico e no estresse. |
 | Integridade | Ao final (`test_stop`), `GET /api/disciplinas`: nenhuma vaga negativa e vagas consumidas no servidor = soma das disciplinas das respostas 201. Totais de 201, 409 e 422 em `<execução>_integridade.json`. |
-| Critério de parada | O do guia (seção 0). Se ele disparar na carga, isso também é evidência de que o SLA não foi atendido. |
+| Critério de parada | O do guia (seção 0). Se ele disparar na carga, isso também é evidência de que o SLA não foi atendido. **Revisão posterior às execuções (03/12/2026):** no guia esse critério está na seção do Desafio B; como ele cortou a carga antes dos 2 min e o pico antes da descida para 20, carga e pico do Desafio A foram refeitos com o critério desligado (`CRITERIO_PARADA=0`, só registra) em `desafio_carga_completa_r*` e `desafio_pico_completo_r*`. O estresse segue com o critério. |
 | Perguntas a responder | O SLA foi atendido em cada teste? Qual endpoint piora primeiro e a partir de quantos alunos (pelo `_stats_history.csv` por endpoint)? Que melhoria recomendamos? |
 
 ### 1.3 Exemplo resolvido B: Catálogo da biblioteca (script do professor, sem alteração)

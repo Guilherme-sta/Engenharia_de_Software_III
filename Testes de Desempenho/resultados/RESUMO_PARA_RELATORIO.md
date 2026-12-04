@@ -9,7 +9,8 @@ Em cada parte, o bloco **Medido** traz só dados; o bloco **Interpretação** tr
 Convenções: tabelas com **média das 3 repetições (mín.–máx.)**; p95 e req/s do agregado da
 execução inteira (inclui a rampa); "janela" = p95 dos últimos 10 s no `_stats_history.csv`
 (gravado com `--csv-full-history`). Critério de interrupção do guia aplicado automaticamente
-em todas as execuções (`comum/criterio_parada.py`).
+(`comum/criterio_parada.py`), com uma exceção: a carga e o pico do Desafio A foram **refeitos sem a
+interrupção** (`CRITERIO_PARADA=0`), como explicado na seção 2.
 
 Observação de ambiente que vale para todo o Pacote A: os testes usam `http://127.0.0.1:5000`,
 não `localhost:5000`. Medido antes das execuções ([`diagnostico_localhost.txt`](diagnostico_localhost.txt)):
@@ -73,22 +74,79 @@ esgotadas) e baixa/reabre o comprovante. Um aluno diferente por usuário virtual
 combinações de 2 a 4 disciplinas sem choque de horário.
 **Metas (coordenação).** Com 100 alunos por 2 min: p95 geral ≤ 800 ms; p95 do comprovante ≤ 1,5 s;
 erros técnicos < 1 %; 409/422 não são erro; nunca vagas negativas.
-**Perfis.** Carga 100 alunos até 120 s; pico 0 → 200 em 10 s, mantém até 40 s e desce para 20;
+**Perfis.** Carga 100 alunos até 120 s; pico 0 → 200 em 10 s, mantém até 40 s e desce para 20 até 90 s;
 estresse +50 a cada 30 s até 400. 3 repetições de cada.
+
+**Por que a carga e o pico foram refeitos.** Na primeira bateria o critério de interrupção automático
+(p95 > 2000 ms por 10 s) estava ligado em todas as execuções, e ele parou as 3 cargas entre 36 e 50 s e
+os 3 picos entre 30 e 34 s, ainda com 200 alunos. Com isso a carga não cumpriu os **2 minutos com 100
+alunos** que a meta do Desafio A pede, e o pico não chegou à **descida para 20 alunos**, que é justamente
+a parte que mostra se o sistema se recupera. No guia, esse critério aparece na seção do Desafio B. Por
+isso refizemos carga e pico do Desafio A com o critério **desligado** (`CRITERIO_PARADA=0`: ele só
+registra quando a condição teria sido atingida), 3 repetições de cada, sistema zerado antes de cada uma
+(`desafio_carga_completa_r1..r3` e `desafio_pico_completo_r1..r3`). As 6 execuções originais
+(interrompidas) foram **mantidas** e aparecem abaixo como "original". O **veredito do SLA da carga usa as
+execuções completas**. O estresse não foi refeito: ele continua com o critério ligado, como limite de segurança.
+Nas execuções refeitas, CPU e memória da máquina foram gravadas a cada 1 s (`*_recursos.csv`); o Epic
+Games Launcher foi fechado antes, e o Chrome continuou aberto (ver `ambiente.txt`).
 
 ### Medido – por patamar
 
 | Patamar | Usuários atingidos | p95 geral (ms) | req/s | % erros técnicos | p95 oferta | p95 matrícula | p95 comprovante | 201 | 409 | 422 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Carga | 100 | 2700 (1800–3400) | 28,6 (27,7–29,4) | 0,00 (0,00–0,00) | 48 (45–50) | 81 (79–84) | 6700 (6100–7800) | 94 (91–96) | 24 (22–27) | 0 |
-| Pico | 200 | 2100 (1600–2800) | 50,9 (48,8–52,6) | 0,25 (0,00–0,49) | 89 (75–97) | 133 (130–140) | 9367 (8200–10000) | 99 (94–101) | 112 (110–114) | 0 |
+| **Carga completa (2 min, sem interrupção)** | 100 | **10000 (10000–10000)** | 24,6 (24,3–25,0) | **8,62 (5,45–10,25)** | 40 (36–43) | 83 (68–93) | **10000 (10000–10000)** | 97 (96–98) | 29 (19–35) | 0 |
+| Carga original (interrompida em 36–50 s) | 100 | 2700 (1800–3400) | 28,6 (27,7–29,4) | 0,00 (0,00–0,00) | 48 (45–50) | 81 (79–84) | 6700 (6100–7800) | 94 (91–96) | 24 (22–27) | 0 |
+| **Pico completo (0→200→20, sem interrupção)** | 200 | 2600 (1400–3400) | 40,1 (39,9–40,4) | 1,15 (0,91–1,57) | 55 (47–70) | 116 (99–140) | 10000 (10000–10000) | 101 (100–102) | 113 (108–118) | 0 |
+| Pico original (interrompido em 30–34 s) | 200 | 2100 (1600–2800) | 50,9 (48,8–52,6) | 0,25 (0,00–0,49) | 89 (75–97) | 133 (130–140) | 9367 (8200–10000) | 99 (94–101) | 112 (110–114) | 0 |
 | Estresse | 100–150 | 1600 (1400–1800) | 26,6 (25,8–27,5) | 0,00 (0,00–0,00) | 69 (49–91) | 123 (89–150) | 5900 (4000–7200) | 95 (93–96) | 38 (28–48) | 0 |
 
 409 e 422 ficam fora de "% erros técnicos" (são `resp.success()` no Locust). Todos os 409 foram
 "vagas esgotadas"; nenhum "aluno já matriculado" e nenhum 422 (as combinações geradas não têm choque
 de horário e têm de 2 a 4 disciplinas).
 
-**Interrupções (critério do guia: p95 > 2000 ms por 10 s) – as 9 execuções foram interrompidas:**
+**Execuções completas: o que aconteceu com o comprovante.**
+
+| Execução | Req. | Comprovantes pedidos | Sem resposta em 10 s (`HTTP 0`) | Comprovantes recebidos/s* | % erros técnicos | Critério teria parado em |
+|---|---|---|---|---|---|---|
+| carga_completa_r1 | 3162 | 510 | 324 | 0,57 | 10,25 | t = 36 s, 100 u |
+| carga_completa_r2 | 3201 | 522 | 325 | 0,61 | 10,15 | t = 36 s, 100 u |
+| carga_completa_r3 | 3247 | 505 | 177 | 2,60 | 5,45 | t = 32 s, 100 u |
+| pico_completo_r1 | 3639 | 263 | 57 | 3,85 | 1,57 | t = 30 s, 200 u |
+| pico_completo_r2 | 3690 | 247 | 36 | 3,85 | 0,98 | t = 39 s, 200 u |
+| pico_completo_r3 | 3612 | 262 | 33 | 3,26 | 0,91 | t = 32 s, 200 u |
+
+\* respostas 200 do comprovante por segundo: na carga entre t = 40 e 115 s; no pico durante o platô de
+200 alunos (t = 15–42 s).
+
+- Todos os erros técnicos das execuções completas são `HTTP 0` no comprovante: o cliente desistiu depois
+  do timeout de 10 s (`TIMEOUT_S` do script). Por isso o p95 do comprovante (e o geral, na carga) fica
+  cravado em 10000 ms. Nenhum 5xx; oferta e matrícula nunca passaram de 800 ms na janela de 10 s (p95 da execução ≤ 140 ms).
+- Na carga, o p95 de janela do comprovante passa de 1500 ms em t = 22–25 s e chega a 10000 ms por volta de
+  t = 55 s, onde fica até o fim dos 2 min (gráfico `desafioA_carga_completa_usuarios_p95_r1.png`).
+
+**Recuperação do pico completo** (janela de 10 s; t contado a partir da descida de 200 para 20 alunos,
+que acontece em t = 40–42 s; metas: p95 geral ≤ 800 ms, comprovante ≤ 1500 ms, erros < 1 %):
+
+| Execução | 1ª janela depois da descida: p95 geral / comprovante | Último instante com comprovante > 1500 ms | Dentro das metas desde | Última janela (20 alunos) |
+|---|---|---|---|---|
+| pico_completo_r1 | 6400 / 8800 ms | 34 s | **35 s** | 260 / 600 ms, 0 % erros |
+| pico_completo_r2 | 7300 / 8400 ms | 29 s | **30 s** | 260 / 300 ms, 0 % erros |
+| pico_completo_r3 | 7700 / 9600 ms | 35 s | **36 s** | 260 / 480 ms, 0 % erros |
+
+A fase com 20 alunos durou 49–51 s; nas 3 repetições o sistema voltou às metas **30–36 s depois da
+descida** e ficou dentro delas até o fim.
+
+**Recursos da máquina nas execuções refeitas** (psutil, 1 amostra/s; `*_recursos.csv`):
+
+| Execução | CPU máquina pico / média | Memória pico | CPU do servidor (pico, % da máquina) |
+|---|---|---|---|
+| carga_completa_r1 / r2 / r3 | 52,6 / 20,5 % · 52,7 / 21,3 % · 53,7 / 19,5 % | 70,1 % (11,0 GB) · 75,1 % (11,8 GB) · 80,6 % (12,6 GB) | 2,6 · 3,6 · 3,5 % |
+| pico_completo_r1 / r2 / r3 | 66,3 / 25,7 % · 73,2 / 34,5 % · 51,5 / 24,1 % | 74,2 % (11,6 GB) · 81,1 % (12,7 GB) · 77,9 % (12,2 GB) | 5,5 · 7,8 · 7,5 % |
+
+A CPU do processo do Locust não foi separada nestas execuções (o monitor não enxergou o processo filho
+criado pelo lançador do `.venv`; corrigido depois). A CPU da máquina inteira inclui o Locust.
+
+**Interrupções das execuções originais (critério do guia: p95 > 2000 ms por 10 s) – as 9 foram interrompidas:**
 
 | Teste | r1 | r2 | r3 |
 |---|---|---|---|
@@ -123,17 +181,29 @@ consumidas no servidor = soma das disciplinas das respostas 201, sem divergênci
 
 ### Respostas às perguntas do guia (interpretação sobre os dados acima)
 
-- **O SLA foi atendido?** **Não, em nenhum teste** (carga, pico e estresse, 3/3 cada). Na carga de 100 alunos
-  o p95 geral ficou em 1800–3400 ms (meta 800) e o do comprovante em 6100–7800 ms (meta 1500), e o
-  próprio critério de parada interrompeu as 3 cargas entre 36 s e 50 s. A meta de erros técnicos
-  (< 1 %) foi atendida em todos (0 % na carga e no estresse; ≤ 0,49 % no pico, só por cortes no
-  encerramento), e a regra "nunca vagas negativas" também.
+- **O SLA foi atendido?** **Não.** O veredito usa a **carga completa** (100 alunos por 2 min, sem
+  interrupção): nas 3 repetições o p95 geral e o do comprovante ficaram em 10000 ms (metas 800 e 1500 ms),
+  e os erros técnicos em 5,45–10,25 % (meta < 1 %), todos por comprovantes sem resposta em 10 s. Ou seja,
+  com a carga completa **as três metas de tempo e erro falham**; nas execuções originais, cortadas antes
+  de 50 s, só as de tempo falhavam (0 % de erros), porque a fila ainda não tinha chegado a 10 s. O pico
+  completo também reprovou (erros 0,91–1,57 %, comprovante 10000 ms) e o estresse idem. A regra "nunca
+  vagas negativas" foi respeitada em todas as 15 execuções.
+- **O sistema se recupera depois do pico?** **Sim, mas devagar:** depois da descida para 20 alunos, o
+  comprovante ainda leva 30–36 s para voltar a ≤ 1500 ms, tempo de esvaziar a fila acumulada com 200 alunos
+  (a ~4 comprovantes/s). Depois disso o sistema fica estável dentro das metas (p95 geral 260 ms, 0 % erros).
+  Nada precisou ser reiniciado.
 - **Qual endpoint piora primeiro e a partir de quantos alunos?** O **comprovante**. Com 50 alunos ele já
   tem p95 de janela de 660–1300 ms (dentro de 1,5 s, mas puxando o agregado para até 1000 ms no r2), e
   com **100 alunos** passa de 1,5 s nas 3 repetições do estresse (3000–5800 ms). Oferta e matrícula
   continuam abaixo de 160 ms até 150 alunos. A vazão do comprovante para em ~4/s, que é exatamente o
   teto de uma trava de instância única com 0,25 s por geração (1 / 0,25 s): a partir daí o tempo cresce
   só por fila.
+- **A carga completa mostra um efeito que as execuções cortadas escondiam.** Quando a espera passa de 10 s,
+  o aluno desiste (`HTTP 0`), mas o pedido continua na fila do servidor e ainda ocupa a trava. Na carga
+  completa, só 0,57–0,61 comprovante/s chegou ao aluno em r1 e r2 (2,60/s em r3), contra ~3,85/s no platô
+  do pico. É compatível com a trava gastando a maior parte dos ~4/s em pedidos que ninguém espera mais:
+  o atendimento útil desaba justamente quando a carga dura mais. A CPU da máquina ficou em média em
+  20–35 % e o servidor usou no máximo 7,8 % da máquina: **o gargalo é a trava, não a CPU**.
 - **Melhoria recomendada.** Tirar a geração do comprovante do caminho síncrono e da trava única: gerar
   o comprovante **uma vez**, no momento da matrícula 201 (ele não muda depois), guardar e servir a cópia;
   ou usar um conjunto de geradores em paralelo / fila assíncrona com aviso "comprovante disponível em
@@ -266,9 +336,10 @@ Os JSON originais do repositório não mudaram: `git status` em
   estimar capacidade de produção.
 - **`localhost` x `127.0.0.1`** no Pacote A (seção inicial): sem esse ajuste, todas as medições do Pacote A
   ficariam presas em ~2 s pelo ambiente, não pelo sistema.
-- **Execuções interrompidas pelo critério do guia:** as 9 do Desafio A e o estresse 2 do Desafio B (3). Por isso
-  a carga do Desafio A não completou os 2 min, e o estresse do Desafio A não passou de 150 alunos (não chegou a 400):
-  o limite foi atingido antes. Os números dessas execuções cobrem só até a interrupção.
+- **Execuções interrompidas pelo critério do guia:** as 9 originais do Desafio A e o estresse 2 do Desafio B (3).
+  A carga e o pico do Desafio A foram **refeitos sem a interrupção** (seção 2) para cumprir os 2 min e chegar
+  à descida; as originais foram mantidas. O estresse do Desafio A continua interrompido e não passou de 150
+  alunos (não chegou a 400). Os números das execuções interrompidas cobrem só até a interrupção.
 - **p95 e req/s do agregado incluem a rampa** (10 s no Pacote B e no projeto). Para o comportamento estável
   usamos a janela de 10 s do `_stats_history.csv`.
 - **Proporção efetiva ≠ nominal** no Desafio A e no projeto: quem não tem matrícula/reserva e sorteia
@@ -280,9 +351,10 @@ Os JSON originais do repositório não mudaram: `git status` em
   herda o arquivo do estresse 2 de propósito.
 - **Recuperação:** medida por um novo processo do Locust logo após o estresse (0–1 s de intervalo), com
   resolução de ~10 s (janela do Locust).
-- TODO: uso de CPU e memória da máquina durante as execuções **não foi registrado** (nenhum monitor rodou
-  junto, para não somar carga). A "instabilidade da máquina" do critério do guia não foi medida; não houve
-  travamento observável, mas isso não tem evidência registrada.
+- **CPU e memória** foram registradas (psutil, 1 amostra/s) **só nas 6 execuções refeitas do Desafio A**:
+  CPU da máquina com pico de 51–73 % e média de 20–35 %, memória com pico de 70–81 % (11,0–12,7 GB de
+  15,7 GB). Nas demais execuções não houve monitor, então não há evidência registrada de CPU/memória
+  nelas; não houve travamento observável. O Chrome continuou aberto também nas execuções refeitas.
 
 ---
 
@@ -293,11 +365,14 @@ HTML do Locust (1 por parte):
 | Parte | Arquivo | Por quê |
 |---|---|---|
 | Exemplo A | [`pacote-A/exemplo_estresse.html`](pacote-A/exemplo_estresse.html) | mostra o relatório de vendas disparando enquanto o resto fica estável |
-| Desafio A | [`pacote-A/desafio_estresse_r2.html`](pacote-A/desafio_estresse_r2.html) | a execução que foi mais longe (150 alunos); mostra o comprovante virando fila |
+| Desafio A | [`pacote-A/desafio_carga_completa_r1.html`](pacote-A/desafio_carga_completa_r1.html) | os 2 min completos com 100 alunos: o comprovante vira fila e chega ao timeout de 10 s |
+| Desafio A | [`pacote-A/desafio_pico_completo_r1.html`](pacote-A/desafio_pico_completo_r1.html) | pico até 200 e descida para 20: a recuperação depois que a fila esvazia |
+| Desafio A | [`pacote-A/desafio_estresse_r2.html`](pacote-A/desafio_estresse_r2.html) | o estresse que foi mais longe (150 alunos) |
 | Exemplo B | [`pacote-B/exemplo_carga20_r1.html`](pacote-B/exemplo_carga20_r1.html) | carga nominal, sem 503 |
 | Desafio B | [`pacote-B/desafio_estresse100_r1.html`](pacote-B/desafio_estresse100_r1.html) | primeiro patamar que viola a meta: 503 e interrupção |
 | Projeto anterior | [`projeto-anterior/reservas_estresse120_r1.html`](projeto-anterior/reservas_estresse120_r1.html) | falhas 500 e reservas perdidas crescendo com a concorrência |
 
 Gráficos gerados por [`gerar_graficos.py`](gerar_graficos.py) em [`graficos/`](graficos/):
-`desafioA_estresse_usuarios_p95_r1..r3.png`, `desafioB_p95|reqs|falhas_por_patamar.png`,
+`desafioA_carga_completa_usuarios_p95_r1..r3.png` e `desafioA_pico_completo_usuarios_p95_r1..r3.png`
+(usuários, p95 da janela por endpoint e CPU da máquina), `desafioA_estresse_usuarios_p95_r1..r3.png`, `desafioB_p95|reqs|falhas_por_patamar.png`,
 `projeto_p95|reqs|falhas_por_patamar.png`.
